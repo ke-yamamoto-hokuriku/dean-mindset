@@ -92,6 +92,9 @@ table.items tr.answered td.stmt{color:var(--sub)}
 .opt:hover{border-color:var(--shu)}
 .opt.sel{background:var(--shu);border-color:var(--shu);box-shadow:0 0 0 3px rgba(177,74,58,.16)}
 .colhead{width:74px}
+.items-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 18px}
+.copymsg{font-family:var(--gothic);font-size:12.5px;color:var(--kin);min-height:1.4em}
 
 .btnrow{display:flex;gap:14px;align-items:center;margin:38px 0 0;flex-wrap:wrap}
 button.go{font-family:var(--mincho);font-size:16px;font-weight:500;background:var(--ink);color:var(--paper);
@@ -175,7 +178,9 @@ footer .src{font-family:var(--latin);font-style:italic;font-size:15px;color:var(
 @media(max-width:640px){
   body{font-size:16px}.wrap{padding:0 18px 90px}h1{font-size:26px}h2{font-size:21px}
   .pair{grid-template-columns:1fr}.colhead{width:46px}.opt{width:24px;height:24px}
+  table.items{min-width:620px}
   table.items td.stmt{font-size:15px;padding-right:8px}
+  .items-scroll{margin-left:-2px;padding-bottom:4px}
   .stepbar{gap:26px;margin:22px 0 36px}
   .stepbar span{flex:0 0 auto;min-width:106px;font-size:10.5px;padding:9px 10px}
   .stepbar span:not(:last-child)::after{right:-21px;font-size:18px}
@@ -220,31 +225,32 @@ hr.sep{border:none;border-top:1px solid var(--rule);margin:46px 0 0}
 
 <header class="masthead">
   <p class="eyebrow">Faculty Dean Mindset — a sheet for dialogue</p>
-  <h1>学部長マインドセット可視化シート<span class="ver">ver.1.4</span></h1>
-  <p class="lede">学部の教育について、自分は何を大切にしているのか。16の問いに答えると、三つのマインドセットの傾向が、全国の学部長と比べた形で可視化されます。</p>
+  <h1>学部長マインドセット可視化シート<span class="ver">ver.1.6</span></h1>
+  <p class="lede">学部の教育について、自分は何を大切にしているのか。16の問いに答えると、三つのマインドセットの傾向が、本調査に回答した156名の学部長と比べた形で可視化されます。</p>
   <p class="byline">山本啓一（北陸大学経済経営学部）　／　『学部長の教科書』（玉川大学出版部）連動企画</p>
   <p class="meta">改訂日 2026年8月24日　／　全国学部長調査（回答160名のうち、マインドセット項目に回答した156名を集計）</p>
 </header>
 
 <nav class="stepbar" id="bar" aria-label="回答の進行ステップ">
-  <span>第1問</span><span>16の問い</span><span>結果を見る</span><span>振り返る</span>
+  <span>Ⅰ　第1問</span><span>Ⅱ　16の問い</span><span>Ⅲ　結果を見る</span><span>Ⅳ　振り返る</span>
 </nav>
 
 <!-- 0 -->
 <section class="step active" id="s0">
-  <h2><span class="num">01</span>第1問</h2>
+  <h2><span class="num">Ⅰ</span>第1問</h2>
   <div class="modebox">
-    <div class="modehead">回答のしかた</div>
-    <p class="note">基本は、ご自身の考え方を振り返るための自己回答です。対話の材料として、学長・副学長・同僚などが「その学部長はどう考えているように見えるか」を答える使い方もできます。</p>
+    <div class="modehead">どの立場で答えますか</div>
+    <p class="note">回答する立場によって、問いの読み方と結果の意味が少し変わります。最も近いものを選んでください。</p>
     <div class="modechoices">
-      <button class="ghost modebtn sel" data-mode="self">自分自身について答える</button>
-      <button class="ghost modebtn" data-mode="other">ある学部長を周囲から見て答える</button>
+      <button class="ghost modebtn sel" data-mode="selfDean">自分自身が学部長として</button>
+      <button class="ghost modebtn" data-mode="imagined">学部長ではないが、学部長の立場を想定して</button>
+      <button class="ghost modebtn" data-mode="other">身近な学部長を想定して</button>
     </div>
-    <p class="note" id="modenote">以下の問いには、ご自身の考えとしてお答えください。</p>
+    <p class="note" id="modenote">以下の問いには、学部長としてのご自身の考えとしてお答えください。</p>
   </div>
   <p id="q0intro">まずは、深く考えすぎず、直感でお答えください。</p>
   <div class="q0">
-    <div class="qtext" id="q0text">学部の教育プログラムにおいては、どちらをより重視すべきだと思いますか。</div>
+    <div class="qtext" id="q0text">学部の教育を組み立てるうえで、どちらをより重視すべきだと思いますか。</div>
     <button class="choice" data-v="dp">学部全体で共有するディプロマ・ポリシー（DP）</button>
     <button class="choice" data-v="sp">それぞれの教員が持つ専門性</button>
     <button class="choice" data-v="mid">どちらか一方とは決められない</button>
@@ -254,14 +260,14 @@ hr.sep{border:none;border-top:1px solid var(--rule);margin:46px 0 0}
 
 <!-- 1 -->
 <section class="step" id="s1">
-  <h2><span class="num">02</span>16の問いに答える</h2>
+  <h2><span class="num">Ⅱ</span>16の問いに答える</h2>
   <p id="itemsIntro">以下の16項目について、それぞれご自身の考えにどの程度当てはまるかをお答えください。中間の選択肢（「どちらとも言えない」）は設けていません。</p>
   <p class="note" id="itemsNote">あまり考え込みすぎず、最初の感覚にもっとも近いものを選んでください。迷った場合も、より近いと感じるほうで構いません。</p>
-  <table class="items"><thead><tr>
+  <div class="items-scroll"><table class="items"><thead><tr>
     <th class="stmt"></th>
     <th class="colhead">当てはまる</th><th class="colhead">やや<br>当てはまる</th>
     <th class="colhead">あまり当て<br>はまらない</th><th class="colhead">当ては<br>まらない</th>
-  </tr></thead><tbody id="tb"></tbody></table>
+  </tr></thead><tbody id="tb"></tbody></table></div>
   <div class="btnrow">
     <button class="go" id="g1" disabled>回答を確定する</button>
     <span class="counter" id="cnt">0 / 16</span>
@@ -270,23 +276,24 @@ hr.sep{border:none;border-top:1px solid var(--rule);margin:46px 0 0}
 
 <!-- 2 -->
 <section class="step" id="s2">
-  <h2 id="resultTitle"><span class="num">03</span>あなたのマインドセットの傾向</h2>
-  <p id="resultIntro">三角形は、全国156名の学部長の回答のなかでのあなたの位置です。外側ほど、その傾向が相対的に高いことを示します。</p>
+  <h2 id="resultTitle"><span class="num">Ⅲ</span>あなたのマインドセットの傾向</h2>
+  <p id="resultIntro">三角形は、本調査に回答した156名の学部長の自己回答分布に照らした、あなたの位置です。外側ほど、その傾向が相対的に高いことを示します。</p>
   <div class="resultgrid">
     <div><svg id="radar" width="100%" viewBox="0 0 420 400" role="img" aria-label="三つのマインドセットの強さを示す三角形"></svg>
-      <div class="legend"><span id="mineLegend"><i style="border-top:2.5px solid #2c4a6e"></i>あなた</span><span><i style="border-top:2.5px dashed #5b5f66"></i>全国の中央値</span><span><i class="bandkey"></i>各軸の中央50％</span></div>
+      <div class="legend"><span id="mineLegend"><i style="border-top:2.5px solid #2c4a6e"></i>あなた</span><span><i style="border-top:2.5px dashed #5b5f66"></i>本調査回答者の中央値</span><span><i class="bandkey"></i>各軸の中央50％</span></div>
     </div>
     <div class="cards">
       <div class="reveal f1"><div class="nm">A 教マネ重視</div>
         <div class="ds">三つのポリシーを軸に、学部の教育を組織的・制度的に組み立てていく考え方です。「学生が何を身につけて卒業するか」を出発点に考えます。</div></div>
       <div class="reveal f2"><div class="nm">B 専門性尊重</div>
-        <div class="ds">学問分野の体系や、教員一人ひとりの専門性、授業の自律性を尊重する考え方です。「教員の代表」としての意識とも重なります。</div></div>
+        <div class="ds">学問分野の体系や、教員一人ひとりの専門性を尊重する考え方です。</div></div>
       <div class="reveal f3"><div class="nm">C 調整重視</div>
         <div class="ds">学部の代表として、全学執行部と教授会の双方に働きかけ、両者をつないでいこうとする考え方です。</div></div>
     </div>
   </div>
   <table class="score"><thead><tr><th>マインドセット</th><th id="scoreHead">あなたのスコア</th></tr></thead><tbody id="sc"></tbody></table>
-  <p class="note" style="margin:-14px 0 26px">左の棒は、全国156名のなかでの位置です。左端がもっとも低く、右端がもっとも高い。赤い線が真ん中にあたります。</p>
+  <p class="note" style="margin:-14px 0 26px">左の棒は、本調査に回答した156名のなかでの位置です。左端がもっとも低く、右端がもっとも高い。赤い線が中央値にあたります。</p>
+  <div class="caution" id="imaginedCaution" style="display:none">学部長の立場を想定した回答は、実際の職務行動や適性を測るものではありません。本調査の学部長本人による自己回答と比べながら、自分ならどう考えるかを振り返るための参考プロフィールです。</div>
   <div class="caution" id="otherCaution" style="display:none">第三者回答は、その学部長本人のマインドセットを客観的に測定するものではありません。「あなたからはどう見えているか」を可視化した参考プロフィールです。可能であれば本人の自己回答と見比べ、見え方の一致やずれを対話の材料にしてください。</div>
   <div id="q0back" class="q0" style="padding:24px 28px"></div>
   <div class="pull">三角形の形は、三つの傾向のバランスを表しています。どれか一つが高ければよい、低ければ悪いというものではありません。</div>
@@ -294,7 +301,7 @@ hr.sep{border:none;border-top:1px solid var(--rule);margin:46px 0 0}
   <hr class="sep">
   <h3>専門性尊重の二つの側面</h3>
   <p>「専門性尊重」には、さらに二つの側面があります。一つは、専門性を教育の原理として重んじる考え方。もう一つは、個々の教員の裁量を守ろうとする考え方です。全国調査では、この二つは「教マネ重視」との関係が異なっていました。</p>
-  <div class="chartbox"><svg id="layerchart" width="100%" viewBox="0 0 420 186" role="img" aria-label="二つの側面が全国の中央値からどれだけ離れているかを示す図"></svg></div>
+  <div class="chartbox"><svg id="layerchart" width="100%" viewBox="0 0 420 186" role="img" aria-label="二つの側面が本調査回答者の中央値からどれだけ離れているかを示す図"></svg></div>
   <div class="pair">
     <div><div class="h">専門性重視の教育観</div><div class="n" id="p2a">–</div>
       <div class="c">学問分野の体系を、教育を組み立てる原理として重んじる考え方です。全国調査では、この傾向が強い学部長ほど「教マネ重視」も高い傾向がみられました。二つは両立します。</div></div>
@@ -312,16 +319,22 @@ hr.sep{border:none;border-top:1px solid var(--rule);margin:46px 0 0}
   </div>
 
   <div class="btnrow">
-    <button class="go" id="g2">結果を手がかりに振り返る</button>
-    <button class="ghost" id="dl">結果を画像で保存</button>
-    <button class="ghost" onclick="printSheet('result')">印刷・PDFで保存</button>
+    <button class="go" id="g2">Ⅳ　振り返るへ進む</button>
   </div>
-  <p class="note" id="printnote">「印刷・PDFで保存」では、現在の結果画面だけを出力します。印刷画面で「PDFとして保存」を選び、「ヘッダーとフッター」をオフにすると、日時・ファイル名・URLは表示されません。振り返り画面から保存すると、結果と振り返りをまとめて出力します。</p>
+  <div class="formbox" style="margin-top:28px">
+    <div class="fh">結果を保存する</div>
+    <p class="note">ここでは、Ⅲ「結果を見る」の内容だけを保存します。</p>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="ghost" id="dlResult">画像（PNG）で保存</button>
+      <button class="ghost" onclick="printSheet('result')">PDFで保存</button>
+    </div>
+  </div>
+  <p class="note" id="printnote">PDF保存では、ブラウザの印刷画面で「PDFとして保存」を選び、「ヘッダーとフッター」をオフにすると、日時・ファイル名・URLは表示されません。</p>
 </section>
 
 <!-- 3 -->
 <section class="step" id="s3">
-  <h2><span class="num">04</span>結果を手がかりに振り返る</h2>
+  <h2><span class="num">Ⅳ</span>結果を手がかりに振り返る</h2>
   <p id="reflectIntro">ここからは、結果を手がかりに、ご自身の経験や学部の状況を振り返ってみてください。正解はありません。入力した内容が外部に送信・保存されることもありません。</p>
 
   <div id="selfReflect">
@@ -335,6 +348,20 @@ hr.sep{border:none;border-top:1px solid var(--rule);margin:46px 0 0}
     <textarea placeholder=""></textarea>
 
     <label class="fld">いまの学部の課題に向き合ううえで、普段の自分とは違うどの視点を借りるとよいでしょうか。</label>
+    <textarea placeholder=""></textarea>
+  </div>
+
+  <div id="imaginedReflect" style="display:none">
+    <label class="fld">学部長の立場を想定したとき、相対的に高く表れたのはどの傾向でしたか。なぜそのように答えたと思いますか。</label>
+    <textarea placeholder=""></textarea>
+
+    <label class="fld">現在の立場やこれまでの経験のうち、今回の回答に影響していそうなものはありますか。</label>
+    <textarea placeholder=""></textarea>
+
+    <label class="fld">実際に学部長になったとしたら、今回の結果とは違う判断をしそうな場面はありますか。</label>
+    <textarea placeholder=""></textarea>
+
+    <label class="fld">学部の課題に向き合ううえで、普段の自分とは違うどの視点を借りるとよいでしょうか。</label>
     <textarea placeholder=""></textarea>
   </div>
 
@@ -359,14 +386,26 @@ hr.sep{border:none;border-top:1px solid var(--rule);margin:46px 0 0}
   <h3>使ってみた感想をお聞かせください</h3>
   <p>このシートは試作版です。使ってみてどうだったか、結果をどう受けとめたかを教えていただけると、次の版をつくるときの手がかりになります。回答は任意です。</p>
   <div class="formbox">
-    <div class="fh">フォームに書き写すときの控え</div>
+    <div class="fh">感想フォームに進む前に</div>
+    <p class="note">結果を添えたい場合は、下の「結果＋振り返りを画像で保存」で画像を保存しておくと便利です。画像を添付できない場合に備えて、結果の控えも残しています。</p>
     <div class="fcopy" id="formcopy">回答を確定すると、ここに結果が表示されます。</div>
+    <div class="copyrow">
+      <button class="ghost" id="copyResult" type="button">控えをコピー</button>
+      <span class="copymsg" id="copyMsg" aria-live="polite"></span>
+    </div>
     <a class="formlink" href="https://forms.gle/Jo9Psza2KCcvS8Wr9" target="_blank" rel="noopener">感想フォームを開く</a>
   </div>
   <p class="note">フォームはGoogleフォームで、別の画面で開きます。<strong>送信されるのは、フォームに入力した内容だけです。</strong>このシート上の16の回答や、上に書き込んだ振り返りが自動で送られることはありません。</p>
 
+  <div class="formbox" style="margin-top:30px">
+    <div class="fh">結果と振り返りを保存する</div>
+    <p class="note">Ⅲの結果に、この画面で記入した振り返りを加えて保存します。</p>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="ghost" id="dlFull">画像（PNG）で保存</button>
+      <button class="ghost" onclick="printSheet('full')">PDFで保存</button>
+    </div>
+  </div>
   <div class="btnrow">
-    <button class="go" onclick="printSheet('full')">結果＋振り返りをPDFで保存</button>
     <button class="ghost" onclick="location.reload()">最初からやり直す</button>
   </div>
   <footer>
@@ -381,11 +420,11 @@ hr.sep{border:none;border-top:1px solid var(--rule);margin:46px 0 0}
 </div>
 <script>
 const NORM={
- F1:{med:4.29,n:156,h:[[1.57,1],[2.43,2],[2.86,5],[3,3],[3.29,3],[3.43,3],[3.57,5],[3.71,14],[3.86,10],[4,8],[4.14,10],[4.29,22],[4.33,1],[4.43,18],[4.5,2],[4.57,14],[4.67,1],[4.71,12],[4.83,2],[4.86,5],[5,15]]},
- F2:{med:3.5,n:156,h:[[1.33,1],[1.5,1],[1.83,2],[2,1],[2.17,2],[2.33,2],[2.5,4],[2.67,7],[2.83,13],[3,16],[3.17,12],[3.2,1],[3.33,14],[3.5,23],[3.67,24],[3.83,7],[4,13],[4.17,7],[4.33,2],[4.5,3],[4.67,1]]},
- F3:{med:4.67,n:155,h:[[2.33,1],[3,1],[3.33,6],[3.67,17],[4,22],[4.33,24],[4.67,31],[5,53]]}
+ F1:{med:4.29,d:[1.57,2.43,2.43,2.86,2.86,2.86,2.86,2.86,3.0,3.0,3.0,3.29,3.29,3.29,3.43,3.43,3.43,3.57,3.57,3.57,3.57,3.57,3.71,3.71,3.71,3.71,3.71,3.71,3.71,3.71,3.71,3.71,3.71,3.71,3.71,3.71,3.86,3.86,3.86,3.86,3.86,3.86,3.86,3.86,3.86,3.86,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.14,4.14,4.14,4.14,4.14,4.14,4.14,4.14,4.14,4.14,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.29,4.33,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.43,4.5,4.5,4.57,4.57,4.57,4.57,4.57,4.57,4.57,4.57,4.57,4.57,4.57,4.57,4.57,4.57,4.67,4.71,4.71,4.71,4.71,4.71,4.71,4.71,4.71,4.71,4.71,4.71,4.71,4.83,4.83,4.86,4.86,4.86,4.86,4.86,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0]},
+ F2:{med:3.5,d:[1.33,1.5,1.83,1.83,2.0,2.17,2.17,2.33,2.33,2.5,2.5,2.5,2.5,2.67,2.67,2.67,2.67,2.67,2.67,2.67,2.83,2.83,2.83,2.83,2.83,2.83,2.83,2.83,2.83,2.83,2.83,2.83,2.83,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.17,3.17,3.17,3.17,3.17,3.17,3.17,3.17,3.17,3.17,3.17,3.17,3.2,3.33,3.33,3.33,3.33,3.33,3.33,3.33,3.33,3.33,3.33,3.33,3.33,3.33,3.33,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.83,3.83,3.83,3.83,3.83,3.83,3.83,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.17,4.17,4.17,4.17,4.17,4.17,4.17,4.33,4.33,4.5,4.5,4.5,4.67]},
+ F3:{med:4.67,d:[2.33,3.0,3.33,3.33,3.33,3.33,3.33,3.33,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,3.67,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.33,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,4.67,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0]}
 };
-const LAYER={a:{med:4.0,items:['MS14','MS18']},b:{med:3.0,items:['MS15','MS17','MS22','MS23']}};
+const LAYER={a:{med:4.0,items:['MS14','MS18'],d:[1.0,1.5,2.0,2.0,2.0,2.5,2.5,2.5,2.5,3.0,3.0,3.0,3.0,3.0,3.0,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0,5.0]},b:{med:3.0,items:['MS15','MS17','MS22','MS23'],d:[1.0,1.5,1.75,1.75,1.75,1.75,1.75,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.25,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,2.75,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.0,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.25,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.5,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,3.75,4.0,4.0,4.0,4.0,4.0,4.0,4.25,4.5,4.5,4.75,4.75]}};
 const NAME={F1:'A 教マネ重視',F2:'B 専門性尊重',F3:'C 調整重視'};
 
 const ITEMS=[
@@ -407,7 +446,7 @@ const ITEMS=[
  {id:'MS10',f:'F1',t:'組織的な教育力が向上すれば、学部学生全体の質が向上していく'}
 ];
 
-const ans={}; let q0=null, mode='self', mine=[], sc={}, layA=0, layB=0;
+const ans={}; let q0=null, mode='selfDean', mine=[], sc={}, layA=0, layB=0;
 const $=s=>document.querySelector(s);
 const steps=[...document.querySelectorAll('section.step')];
 const bars=[...document.querySelectorAll('#bar span')];
@@ -423,30 +462,59 @@ function show(i,scroll){
 }
 function applyMode(){
   const other=mode==='other';
+  const imagined=mode==='imagined';
+  const selfDean=mode==='selfDean';
+
   $('#modenote').textContent=other
     ? '以下の問いには、「その学部長はどう考えているように見えるか」という立場からお答えください。'
-    : '以下の問いには、ご自身の考えとしてお答えください。';
+    : imagined
+      ? '以下の問いには、「自分が学部長だったらどう考えるか」を想定してお答えください。'
+      : '以下の問いには、学部長としてのご自身の考えとしてお答えください。';
+
   $('#q0intro').textContent=other
     ? 'まずは、その学部長がどちらをより重視しているように見えるか、直感でお答えください。'
-    : 'まずは、深く考えすぎず、直感でお答えください。';
+    : imagined
+      ? 'まずは、自分が学部長だったらどう考えるか、深く考えすぎず直感でお答えください。'
+      : 'まずは、深く考えすぎず、直感でお答えください。';
+
   $('#q0text').textContent=other
-    ? 'その学部長は、学部の教育プログラムにおいて、どちらをより重視しているように見えますか。'
-    : '学部の教育プログラムにおいては、どちらをより重視すべきだと思いますか。';
+    ? 'その学部長は、学部の教育を組み立てるうえで、どちらをより重視しているように見えますか。'
+    : imagined
+      ? '自分が学部長だとしたら、学部の教育を組み立てるうえで、どちらをより重視すると思いますか。'
+      : '学部の教育を組み立てるうえで、どちらをより重視すべきだと思いますか。';
+
   $('#itemsIntro').textContent=other
     ? '以下の16項目について、その学部長がどの程度そう考えているように見えるかをお答えください。中間の選択肢（「どちらとも言えない」）は設けていません。'
-    : '以下の16項目について、それぞれご自身の考えにどの程度当てはまるかをお答えください。中間の選択肢（「どちらとも言えない」）は設けていません。';
+    : imagined
+      ? '以下の16項目について、自分が学部長だったらどの程度そう考えるかをお答えください。中間の選択肢（「どちらとも言えない」）は設けていません。'
+      : '以下の16項目について、それぞれ学部長としてのご自身の考えにどの程度当てはまるかをお答えください。中間の選択肢（「どちらとも言えない」）は設けていません。';
+
   $('#itemsNote').textContent=other
     ? '実際に見聞きした言動を思い浮かべ、もっとも近いものを選んでください。推測しにくい項目も、現時点でより近いと感じるほうで構いません。'
     : 'あまり考え込みすぎず、最初の感覚にもっとも近いものを選んでください。迷った場合も、より近いと感じるほうで構いません。';
-  $('#resultTitle').innerHTML=other?'<span class="num">03</span>あなたから見た学部長のマインドセット':'<span class="num">03</span>あなたのマインドセットの傾向';
-  $('#mineLegend').innerHTML='<i style="border-top:2.5px solid #2c4a6e"></i>'+(other?'あなたから見た学部長':'あなた');
-  $('#scoreHead').textContent=other?'見立てたスコア':'あなたのスコア';
+
+  $('#resultTitle').innerHTML=other
+    ? '<span class="num">Ⅲ</span>あなたから見た学部長のマインドセット'
+    : imagined
+      ? '<span class="num">Ⅲ</span>学部長の立場を想定したマインドセット'
+      : '<span class="num">Ⅲ</span>あなたのマインドセットの傾向';
+
+  $('#mineLegend').innerHTML='<i style="border-top:2.5px solid #2c4a6e"></i>'+
+    (other?'あなたから見た学部長':imagined?'学部長を想定したあなた':'あなた');
+
+  $('#scoreHead').textContent=other?'見立てたスコア':imagined?'想定したスコア':'あなたのスコア';
+
   $('#otherCaution').style.display=other?'block':'none';
-  $('#selfReflect').style.display=other?'none':'block';
+  $('#imaginedCaution').style.display=imagined?'block':'none';
+  $('#selfReflect').style.display=selfDean?'block':'none';
+  $('#imaginedReflect').style.display=imagined?'block':'none';
   $('#otherReflect').style.display=other?'block':'none';
+
   $('#reflectIntro').textContent=other
     ? 'ここからは、結果を手がかりに、「その学部長がどう見えているか」と、本人の自己認識との違いを考えてみてください。入力した内容が外部に送信・保存されることはありません。'
-    : 'ここからは、結果を手がかりに、ご自身の経験や学部の状況を振り返ってみてください。正解はありません。入力した内容が外部に送信・保存されることもありません。';
+    : imagined
+      ? 'ここからは、学部長の立場を想定して答えた結果を手がかりに、ご自身の経験や考え方を振り返ってみてください。入力した内容が外部に送信・保存されることはありません。'
+      : 'ここからは、結果を手がかりに、学部長としてのご自身の経験や学部の状況を振り返ってみてください。正解はありません。入力した内容が外部に送信・保存されることもありません。';
 }
 document.querySelectorAll('.modebtn').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.modebtn').forEach(x=>x.classList.remove('sel'));
@@ -483,9 +551,9 @@ tb.addEventListener('click',e=>{
 
 // 四段階の選択肢は、調査票の同じ言葉が持つ値に対応させる（直線で引き伸ばさない）
 const V={4:5,3:4,2:2,1:1};
-// 全国の学部長の分布のなかでの位置。NORM には個々の回答ではなく度数分布表（値と人数）を持たせている
-const pctIn=(h,n,x)=>{let lo=0,eq=0;for(const r of h){if(r[0]<x)lo+=r[1];else if(r[0]===x)eq+=r[1];}return (lo+eq/2)/n*100;};
-const pctOf=(f,x)=>pctIn(NORM[f].h,NORM[f].n,x);
+// 全国の学部長の分布のなかでの位置
+const pctIn=(d,x)=>{let lo=0,eq=0;for(const v of d){if(v<x)lo++;else if(v===x)eq++;}return (lo+eq/2)/d.length*100;};
+const pctOf=(f,x)=>pctIn(NORM[f].d,x);
 const facMean=f=>{const xs=ITEMS.filter(i=>i.f===f).map(i=>V[ans[i.id]]);return xs.reduce((a,b)=>a+b,0)/xs.length;};
 const subMean=ids=>{const xs=ids.map(i=>V[ans[i]]);return xs.reduce((a,b)=>a+b,0)/xs.length;};
 const band=x=>x<20?'かなり低い':x<40?'やや低い':x<=60?'中央値付近':x<=80?'やや高い':'かなり高い';
@@ -532,7 +600,7 @@ function drawLayer(a,b){
     s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+r.c+'" stroke="#f6f2ea" stroke-width="2"/>';
   });
   s+='<text x="30" y="176" font-family="\'Noto Sans JP\',sans-serif" font-size="11.5" fill="#5b5f66">中央値より低い</text>';
-  s+='<text x="210" y="176" text-anchor="middle" font-family="\'Noto Sans JP\',sans-serif" font-size="11.5" fill="#5b5f66">全国の中央値</text>';
+  s+='<text x="210" y="176" text-anchor="middle" font-family="\'Noto Sans JP\',sans-serif" font-size="11.5" fill="#5b5f66">本調査回答者の中央値</text>';
   s+='<text x="390" y="176" text-anchor="end" font-family="\'Noto Sans JP\',sans-serif" font-size="11.5" fill="#5b5f66">中央値より高い</text>';
   $('#layerchart').innerHTML=s;
 }
@@ -544,14 +612,14 @@ $('#g1').onclick=()=>{
   $('#sc').innerHTML=['F1','F2','F3'].map((f,i)=>
     '<tr><td class="nm">'+NAME[f]+'<div class="bar"><i style="width:'+mine[i]+'%"></i><em style="left:50%"></em></div></td>'+
     '<td class="v">'+sc[f].toFixed(1)+
-    '<div style="font-family:var(--mincho);font-size:13.5px;color:var(--sub);margin-top:5px">全国の中央値 '+NORM[f].med.toFixed(1)+'</div>'+
+    '<div style="font-family:var(--mincho);font-size:13.5px;color:var(--sub);margin-top:5px">本調査回答者の中央値 '+NORM[f].med.toFixed(1)+'</div>'+
     '<div style="font-family:var(--mincho);font-size:14.5px;color:var(--ink);margin-top:3px">'+band(mine[i])+'</div></td></tr>').join('');
 
   layA=subMean(LAYER.a.items); layB=subMean(LAYER.b.items);
   drawLayer(layA,layB);
   const f=(x,base)=>x>base+.35?'中央値より高い':x<base-.35?'中央値より低い':'中央値付近';
   const pairHTML=(v,med,col)=>'<span style="color:'+col+'">'+v.toFixed(1)+'</span>'+
-    '<div style="font-family:var(--mincho);font-size:13.5px;color:var(--sub);margin-top:5px">全国の中央値 '+med.toFixed(1)+'</div>'+
+    '<div style="font-family:var(--mincho);font-size:13.5px;color:var(--sub);margin-top:5px">本調査回答者の中央値 '+med.toFixed(1)+'</div>'+
     '<div style="font-family:var(--mincho);font-size:14.5px;color:var(--ink);margin-top:3px">'+f(v,med)+'</div>';
   $('#p2a').innerHTML=pairHTML(layA,LAYER.a.med,'#1b6b4d');
   $('#p2b').innerHTML=pairHTML(layB,LAYER.b.med,'#a08440');
@@ -563,14 +631,47 @@ $('#g1').onclick=()=>{
     '<div style="font-size:18px;font-weight:500;line-height:1.7;margin-bottom:12px">最初に選んだのは「'+txt+'」でした。</div>'+
     '<div style="font-size:15px;color:#5b5f66;line-height:1.85">16項目への回答では、<strong style="font-weight:500;color:#1a1d24">'+lean+'</strong>という形になりました。最初の一問ではDPと専門性を二つの選択肢として示しましたが、実際のマインドセットは単純な二項対立ではありません。下の「専門性尊重の二つの側面」も見ながら、最初の直感を捉え直してみてください。</div>';
   $('#resultIntro').textContent=mode==='other'
-    ? '三角形は、あなたから見たその学部長の位置です。比べている相手は、全国156名の学部長本人の自己回答です。客観的な順位ではなく、対話のための参考値と見てください。'
-    : '三角形は、全国156名の学部長の回答のなかでのあなたの位置です。外側ほど、その傾向が相対的に高いことを示します。';
-  const modeLabel=mode==='other'?'第三者回答':'自己回答';
+    ? '三角形は、あなたから見たその学部長の回答を、本調査に回答した156名の学部長本人の自己回答分布に照らした位置です。客観的な順位ではなく、対話のための参考値と見てください。'
+    : mode==='imagined'
+      ? '三角形は、学部長の立場を想定したあなたの回答を、本調査に回答した156名の学部長本人の自己回答分布に照らした位置です。実際の学部長としての評価ではなく、考え方を振り返る参考値です。'
+      : '三角形は、本調査に回答した156名の学部長の自己回答分布に照らした、あなたの位置です。外側ほど、その傾向が相対的に高いことを示します。';
+  const modeLabel=mode==='other'?'第三者から見た学部長':mode==='imagined'?'学部長の立場を想定':'学部長本人として';
   $('#formcopy').textContent=modeLabel+'　'+['F1','F2','F3'].map((f,i)=>
     NAME[f]+' '+sc[f].toFixed(1)+'（'+band(mine[i])+'）').join('　／　');
   show(2);
 };
 $('#g2').onclick=()=>show(3);
+
+async function copyResultText(){
+  const txt=$('#formcopy').textContent.trim();
+  if(!txt || txt.startsWith('回答を確定すると')){
+    $('#copyMsg').textContent='先に16の問いへの回答を確定してください。';
+    return;
+  }
+  let ok=false;
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(txt);
+      ok=true;
+    }
+  }catch(e){}
+  if(!ok){
+    const ta=document.createElement('textarea');
+    ta.value=txt;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed';
+    ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ok=document.execCommand('copy');}catch(e){}
+    ta.remove();
+  }
+  $('#copyMsg').textContent=ok?'コピーしました。感想フォームにそのまま貼り付けられます。':'コピーできませんでした。控えの文字列を長押ししてコピーしてください。';
+  if(ok){
+    setTimeout(()=>{ $('#copyMsg').textContent=''; },3500);
+  }
+}
+$('#copyResult').onclick=copyResultText;
 
 function printSheet(scope='result'){
   document.body.classList.remove('print-result','print-full');
@@ -582,17 +683,56 @@ function printSheet(scope='result'){
   window.print();
 }
 
-// 結果を画像として保存
-$('#dl').onclick=()=>{
-  const W=860,H=1020,c=document.createElement('canvas');
-  c.width=W*2; c.height=H*2; const x=c.getContext('2d'); x.scale(2,2);
+// 結果・振り返りを画像として保存
+function visibleReflectionBlock(){
+  if(mode==='other') return $('#otherReflect');
+  if(mode==='imagined') return $('#imaginedReflect');
+  return $('#selfReflect');
+}
+function reflectionEntries(){
+  const box=visibleReflectionBlock();
+  const labels=[...box.querySelectorAll('label.fld')];
+  const areas=[...box.querySelectorAll('textarea')];
+  return labels.map((l,i)=>({q:l.textContent.trim(),a:(areas[i]?.value||'').trim()||'（未記入）'}));
+}
+function wrapCanvas(ctx,text,maxWidth){
+  const out=[];
+  String(text).split('\n').forEach(par=>{
+    if(par===''){out.push('');return;}
+    let line='';
+    [...par].forEach(ch=>{
+      const test=line+ch;
+      if(line && ctx.measureText(test).width>maxWidth){out.push(line);line=ch;}
+      else line=test;
+    });
+    if(line) out.push(line);
+  });
+  return out;
+}
+function drawWrapped(ctx,text,x,y,maxWidth,lineH){
+  const lines=wrapCanvas(ctx,text,maxWidth);
+  lines.forEach(line=>{ctx.fillText(line,x,y);y+=lineH;});
+  return y;
+}
+function saveMindsetImage(includeReflection){
+  const W=860;
+  const refl=includeReflection?reflectionEntries():[];
+  const roughExtra=includeReflection
+    ? 150 + refl.reduce((s,r)=>s + 80 + Math.ceil(r.q.length/31)*24 + Math.ceil(r.a.length/34)*24,0)
+    : 0;
+  const H=includeReflection?Math.max(1500,1020+roughExtra):1020;
+
+  const c=document.createElement('canvas');
+  c.width=W*2; c.height=H*2;
+  const x=c.getContext('2d'); x.scale(2,2);
   const M="'Noto Serif JP','Hiragino Mincho ProN',serif";
+
   x.fillStyle='#f6f2ea'; x.fillRect(0,0,W,H);
   x.fillStyle='#1a1d24'; x.font='24px '+M;
   x.fillText('学部長マインドセット可視化シート',56,68);
   const tw0=x.measureText('学部長マインドセット可視化シート').width;
   x.fillStyle='#a08440'; x.font='italic 17px "Cormorant Garamond",serif';
-  x.fillText('ver.1.4',56+tw0+14,68);
+  x.fillText('ver.1.6',56+tw0+14,68);
   x.strokeStyle='#1a1d24'; x.lineWidth=1.5;
   x.beginPath(); x.moveTo(56,86); x.lineTo(W-56,86); x.stroke();
   x.fillStyle='#5b5f66'; x.font='14px '+M;
@@ -600,27 +740,30 @@ $('#dl').onclick=()=>{
 
   const cx=W/2, cy=330, R=175, ax=[[0,-1],[.866,.5],[-.866,.5]];
   const lab=['A 教マネ重視','B 専門性尊重','C 調整重視'];
-  const poly=(vs,close)=>{x.beginPath();vs.forEach((v,i)=>{
+  const poly=(vs)=>{x.beginPath();vs.forEach((v,i)=>{
     const r=R*Math.max(v,4)/100, px=cx+ax[i][0]*r, py=cy+ax[i][1]*r;
     i?x.lineTo(px,py):x.moveTo(px,py);});x.closePath();};
+
   poly([75,75,75]); x.fillStyle='rgba(160,132,64,.10)'; x.fill();
   poly([25,25,25]); x.fillStyle='#f6f2ea'; x.fill();
   [25,50,75,100].forEach(r=>{poly([r,r,r]);x.strokeStyle='rgba(26,29,36,.16)';x.lineWidth=r===100?1.2:.6;x.stroke();});
-  ax.forEach((a,i)=>{x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+a[0]*R,cy+a[1]*R);
+  ax.forEach((a,i)=>{
+    x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+a[0]*R,cy+a[1]*R);
     x.strokeStyle='rgba(26,29,36,.16)';x.lineWidth=.6;x.stroke();
     x.fillStyle='#1a1d24';x.font='15px '+M;x.textAlign='center';
-    x.fillText(lab[i],cx+a[0]*(R+46),cy+a[1]*(R+46)+6);x.textAlign='left';});
+    x.fillText(lab[i],cx+a[0]*(R+46),cy+a[1]*(R+46)+6);x.textAlign='left';
+  });
   poly([50,50,50]); x.strokeStyle='#5b5f66'; x.lineWidth=2; x.setLineDash([6,4]); x.stroke(); x.setLineDash([]);
   poly(mine); x.fillStyle='rgba(44,74,110,.13)'; x.fill();
   x.strokeStyle='#2c4a6e'; x.lineWidth=2.5; x.stroke();
 
-  let y=560; x.fillStyle='#1a1d24'; x.font='17px '+M;
+  let y=560;
   ['F1','F2','F3'].forEach((f,i)=>{
     x.fillStyle='#1a1d24'; x.font='16px '+M; x.fillText(NAME[f],56,y);
     x.fillStyle='#b14a3a'; x.font='20px '+M; x.fillText(sc[f].toFixed(1),330,y);
     x.fillStyle='#5b5f66'; x.font='14px '+M;
-    x.fillText('全国の中央値 '+NORM[f].med.toFixed(1),390,y);
-    x.fillStyle='#1a1d24'; x.fillText(band(mine[i]),530,y);
+    x.fillText('本調査回答者の中央値 '+NORM[f].med.toFixed(1),390,y);
+    x.fillStyle='#1a1d24'; x.fillText(band(mine[i]),575,y);
     x.fillStyle='rgba(26,29,36,.10)'; x.fillRect(56,y+10,W-112,5);
     x.fillStyle='#2c4a6e'; x.fillRect(56,y+10,(W-112)*mine[i]/100,5);
     y+=64;
@@ -638,16 +781,39 @@ $('#dl').onclick=()=>{
     x.strokeStyle='rgba(26,29,36,.35)'; x.lineWidth=1;
     x.beginPath(); x.moveTo(tcx,ty-11); x.lineTo(tcx,ty+11); x.stroke();
     x.fillStyle='#5b5f66'; x.font='12px '+M;
-    x.fillText('全国の中央値 '+r[2].toFixed(1),tcx-52,ty+30);
+    x.fillText('本調査回答者の中央値 '+r[2].toFixed(1),tcx-62,ty+30);
     y+=84;
   });
+
+  if(includeReflection){
+    y+=24;
+    x.strokeStyle='rgba(26,29,36,.25)'; x.lineWidth=1;
+    x.beginPath();x.moveTo(56,y);x.lineTo(W-56,y);x.stroke();
+    y+=42;
+    x.fillStyle='#1a1d24';x.font='22px '+M;x.fillText('Ⅳ　振り返り',56,y);y+=38;
+
+    refl.forEach((r,idx)=>{
+      x.fillStyle='#a08440';x.font='13px '+M;x.fillText('問い '+(idx+1),56,y);y+=25;
+      x.fillStyle='#1a1d24';x.font='15px '+M;
+      y=drawWrapped(x,r.q,56,y,W-112,24);
+      y+=10;
+      x.fillStyle='#5b5f66';x.font='15px '+M;
+      y=drawWrapped(x,r.a,76,y,W-132,25);
+      y+=34;
+    });
+  }
+
   x.fillStyle='#5b5f66'; x.font='12px '+M;
   x.fillText('山本啓一（北陸大学経済経営学部）／『学部長の教科書』（玉川大学出版部）連動企画／JSPS科研費 25K06382',56,H-46);
-  x.fillText('全国学部長調査の本人回答データにもとづく試作版。心理検査・人事評価・業績評価・選考を目的としたものではありません。',56,H-26);
+  x.fillText('本調査の学部長本人による自己回答データにもとづく試作版。心理検査・人事評価・業績評価・選考を目的としたものではありません。',56,H-26);
 
   const a=document.createElement('a');
-  a.download='学部長マインドセット_結果.png'; a.href=c.toDataURL('image/png'); a.click();
-};
+  a.download=includeReflection?'学部長マインドセット_結果と振り返り.png':'学部長マインドセット_結果.png';
+  a.href=c.toDataURL('image/png'); a.click();
+}
+$('#dlResult').onclick=()=>saveMindsetImage(false);
+$('#dlFull').onclick=()=>saveMindsetImage(true);
+
 </script>
 </body>
 </html>
