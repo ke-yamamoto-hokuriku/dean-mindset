@@ -6,424 +6,303 @@
 <title>学部長マインドセット可視化シート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f6f2ea; --ink:#1a1d24; --sub:#5b5f66;
-  --shu:#b14a3a; --kin:#a08440; --ai:#2c4a6e; --midori:#1b6b4d;
-  --rule:rgba(26,29,36,.14); --rule2:rgba(26,29,36,.07);
-  --mincho:'Noto Serif JP','Noto Serif CJK JP','Hiragino Mincho ProN',serif;
-  --gothic:'Noto Sans JP','Noto Sans CJK JP','Hiragino Sans',sans-serif;
-  --latin:'Cormorant Garamond',serif;
+  --ground:#e8ecf1; --paper:#ffffff; --ink:#0f1b2d; --sub:#465264; --line:#c5ccd6; --soft:#f3f6fa;
+  --navy:#12284b; --shu:#d23c2a;
+  --a:#1f4e9c; --b:#1a7a50; --c:#c2740a;
+  --mincho:'Zen Old Mincho','Noto Serif JP','Noto Serif CJK JP','Hiragino Mincho ProN','Yu Mincho',serif;
+  --gothic:'Zen Kaku Gothic New','Noto Sans JP','Noto Sans CJK JP','Hiragino Sans','Yu Gothic',sans-serif;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--mincho);line-height:1.9;font-size:17px;
-  background-image:radial-gradient(circle at 20% 30%,rgba(160,132,64,.045) 0 1px,transparent 1px),radial-gradient(circle at 70% 65%,rgba(177,74,58,.035) 0 1px,transparent 1px);
-  background-size:22px 22px,31px 31px;
-}
-.wrap{max-width:760px;margin:0 auto;padding:0 28px 120px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--gothic);font-size:16px;line-height:1.85}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
 
-header.masthead{padding:64px 0 34px;border-bottom:2px solid var(--ink);margin-bottom:8px}
-.eyebrow{font-family:var(--latin);font-style:italic;font-size:19px;color:var(--shu);letter-spacing:.06em;margin:0 0 14px}
-h1{font-size:33px;font-weight:600;margin:0 0 16px;line-height:1.5;letter-spacing:.02em}
-.lede{font-size:16px;color:var(--sub);margin:0;max-width:60ch}
-h1 .ver{font-family:var(--latin);font-style:italic;font-size:20px;color:var(--kin);
-  font-weight:400;margin-left:16px;letter-spacing:.04em;white-space:nowrap;vertical-align:2px}
-@media(max-width:640px){h1 .ver{display:block;margin:6px 0 0;font-size:17px}}
-.masthead .byline{font-family:var(--mincho);font-size:14.5px;color:var(--ink);margin:18px 0 0;line-height:1.8}
-.masthead .meta{font-family:var(--mincho);font-size:14px;color:var(--kin);margin-top:6px;line-height:1.8}
+/* 冒頭 */
+.hero{background:var(--navy);color:#fff;border-bottom:5px solid var(--shu);padding:52px 24px 96px}
+.hero-in{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 190px;gap:40px;align-items:start}
+.hero h1{font-family:var(--mincho);font-weight:700;font-size:42px;line-height:1.35;letter-spacing:.03em;margin:0 0 20px}
+.hero h1 span{display:inline-block}
+.hero .lede{font-size:16px;line-height:1.9;margin:0;color:#e6ecf5;max-width:36em}
+.hero .byline{font-size:14px;color:#b9c6da;margin:20px 0 0;line-height:1.7}
+.printdate{display:none}
+.book{text-align:center}
+.book .cover{display:block;width:150px;margin:0 auto 12px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.book .tcover{width:150px;height:212px;margin:0 auto 12px;background:#fff;color:var(--ink);border-left:10px solid var(--shu);
+  box-shadow:0 10px 24px rgba(0,0,0,.35);display:none;flex-direction:column;justify-content:space-between;align-items:center;padding:20px 12px 16px}
+.book.nocover .tcover{display:flex}
+.book .tcover b{font-family:var(--mincho);font-weight:900;font-size:20px;writing-mode:vertical-rl;letter-spacing:.08em;line-height:1.2;white-space:nowrap}
+.book .tcover i{font-style:normal;font-size:12px;font-weight:500}
+.book p{font-size:13px;line-height:1.6;margin:0;color:#e6ecf5}
+.book p b{display:block;font-family:var(--mincho);font-size:16px;font-weight:700;color:#fff}
 
-.stepbar{
-  display:flex;align-items:center;gap:30px;margin:28px 0 44px;
-  overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin
-}
-.stepbar span{
-  position:relative;flex:1;min-width:118px;
-  font-family:var(--gothic);font-size:12px;font-weight:500;color:var(--sub);
-  padding:10px 12px;text-align:center;white-space:nowrap;
-  border:1px solid var(--rule);background:rgba(255,255,255,.45);
-  transition:.25s;cursor:default
-}
-.stepbar span:not(:last-child)::after{
-  content:"→";position:absolute;right:-23px;top:50%;transform:translateY(-53%);
-  color:rgba(26,29,36,.42);font-size:20px;font-family:var(--gothic);font-weight:400
-}
-.stepbar span.on{
-  color:var(--paper);border-color:var(--shu);
-  background:var(--shu);font-weight:600
-}
-.stepbar span.done{
-  color:var(--kin);border-color:rgba(160,132,64,.55);
-  background:rgba(160,132,64,.055)
-}
-
-section.step{display:none;animation:fade .4s ease}
+/* 本体の用紙 */
+.sheet{max-width:860px;margin:-56px auto 0;background:var(--paper);padding:0 48px 56px;position:relative;
+  box-shadow:0 2px 0 rgba(15,27,45,.08),0 18px 40px rgba(15,27,45,.10)}
+.steps{display:grid;grid-template-columns:1fr 1fr;margin:0 -48px 40px;border-bottom:1px solid var(--line)}
+.steps span{padding:16px 10px;text-align:center;font-weight:700;font-size:15px;color:#7a8698;background:var(--soft);border-bottom:4px solid transparent}
+.steps span.on{color:var(--ink);background:#fff;border-bottom-color:var(--shu)}
+.steps span.done{color:var(--sub)}
+section.step{display:none}
 section.step.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-family:var(--mincho);font-weight:700;font-size:28px;line-height:1.5;margin:0 0 14px;letter-spacing:.03em}
+h3{font-family:var(--mincho);font-weight:700;font-size:21px;margin:44px 0 12px}
+p{margin:0 0 16px}
 
-h2{font-size:25px;font-weight:600;margin:0 0 8px;letter-spacing:.02em}
-h2 .num{font-family:var(--latin);font-style:italic;color:var(--shu);font-size:23px;margin-right:14px}
-h3{font-size:19px;font-weight:600;margin:38px 0 12px;padding-left:13px;border-left:3px solid var(--kin)}
-p{margin:0 0 17px}
-.note{font-size:14.5px;color:var(--sub);line-height:1.85}
+/* 進み具合（設問のページだけ） */
+.progress{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:none}
+body.answering .progress{display:block}
+.progress-in{max-width:860px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:16px;font-size:14px;font-weight:700}
+.progress .track{flex:1;height:8px;background:#dde3eb}
+.progress .track i{display:block;height:100%;width:0;background:var(--navy);transition:width .2s}
 
-.q0{border:1px solid var(--rule);background:rgba(255,255,255,.55);padding:30px 32px;margin:26px 0}
-.q0 .qtext{font-size:19px;font-weight:500;line-height:1.75;margin-bottom:22px}
-.choice{display:block;width:100%;text-align:left;font-family:var(--mincho);font-size:16.5px;
-  background:transparent;border:1px solid var(--rule);padding:16px 20px;margin-bottom:11px;
-  cursor:pointer;transition:.18s;color:var(--ink);line-height:1.7}
-.choice:hover{border-color:var(--shu);background:rgba(177,74,58,.045)}
-.choice.sel{border-color:var(--shu);border-width:1.5px;background:rgba(177,74,58,.075);font-weight:500}
+/* 設問 */
+.q{padding:24px 0 26px;border-top:1px solid var(--line);scroll-margin-top:64px}
+.q:first-child{border-top:2px solid var(--ink)}
+.qh{display:grid;grid-template-columns:52px 1fr;align-items:baseline;margin-bottom:14px}
+.qno{font-family:var(--mincho);font-weight:900;font-size:26px;line-height:1.2;color:var(--navy)}
+.qt{font-size:18px;font-weight:700;line-height:1.7;margin:0}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-left:52px}
+.opt{appearance:none;min-height:54px;padding:6px 4px;background:#fff;color:var(--ink);border:2px solid #7f8b9d;border-radius:6px;
+  font-size:14px;font-weight:500;line-height:1.35;cursor:pointer;transition:background .12s,color .12s,border-color .12s;word-break:keep-all}
+.opt:hover{border-color:var(--navy);background:#e9eff8}
+.opt[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.opt .n{display:none}
+.q.done .qno{color:var(--shu)}
+.q.miss{background:#fff4f2;box-shadow:-48px 0 0 #fff4f2,48px 0 0 #fff4f2}
+.confirm{border-top:2px solid var(--ink);padding-top:28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.warn{flex-basis:100%;margin:0;color:var(--shu);font-weight:700;min-height:1.85em}
+button.go{background:var(--shu);color:#fff;border:none;border-radius:6px;font-size:17px;font-weight:700;padding:16px 40px;cursor:pointer;letter-spacing:.04em}
+button.go:hover{background:#b22f20}
+button.ghost{background:#fff;color:var(--ink);border:2px solid #7f8b9d;border-radius:6px;font-size:15px;font-weight:500;padding:12px 22px;cursor:pointer}
+button.ghost:hover{border-color:var(--navy);background:#e9eff8}
+.counter{font-weight:700;color:var(--sub)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 
-table.items{width:100%;border-collapse:collapse;margin:22px 0 8px}
-table.items th{font-family:var(--gothic);font-size:11.5px;font-weight:500;color:var(--sub);
-  padding:0 3px 11px;text-align:center;vertical-align:bottom;line-height:1.4}
-table.items th.stmt{text-align:left;padding-left:0}
-table.items td{border-top:1px solid var(--rule2);padding:15px 3px;vertical-align:middle}
-table.items td.stmt{font-size:16px;line-height:1.72;padding-right:18px;
-  padding-left:2.6em;text-indent:-2.6em}
-.qno{display:inline-block;width:2.6em;font-family:var(--latin);font-style:italic;
-  font-size:16px;color:var(--kin);text-indent:0}
-table.items tr.answered td.stmt{color:var(--sub)}
-.opt{display:block;width:27px;height:27px;margin:0 auto;border-radius:50%;
-  border:1.5px solid var(--rule);background:transparent;cursor:pointer;transition:.15s}
-.opt:hover{border-color:var(--shu)}
-.opt.sel{background:var(--shu);border-color:var(--shu);box-shadow:0 0 0 3px rgba(177,74,58,.16)}
-.colhead{width:74px}
-.copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 18px}
-.copymsg{font-family:var(--gothic);font-size:12.5px;color:var(--kin);min-height:1.4em}
+/* 結果 */
+.headline{background:var(--navy);color:#fff;font-family:var(--mincho);font-weight:700;font-size:21px;line-height:1.75;
+  margin:6px -48px 26px;padding:24px 48px;border-left:10px solid var(--shu)}
+.summary{border:2px solid var(--ink);padding:26px 28px 20px;margin:22px 0 28px}
+.sumrow,.sumaxis{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:center}
+.sumrow{padding:10px 0}
+.sumrow .sn{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:1px 10px;border-radius:99px;border:1.5px solid currentColor;line-height:1.6;white-space:nowrap}
+.chip.hi{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.mid{color:var(--sub)}
+.chip.lo{color:var(--sub);border-style:dashed}
+.sumbar{height:26px;background:#dde3eb;position:relative}
+.sumbar i{position:absolute;left:0;top:0;bottom:0;display:block}
+.sumbar em{position:absolute;top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:var(--ink);box-shadow:0 0 0 2px #fff}
+.sumrow.f1 .sumbar i{background:var(--a)}.sumrow.f2 .sumbar i{background:var(--b)}.sumrow.f3 .sumbar i{background:var(--c)}
+.sumaxis{font-size:13px;color:var(--sub);font-weight:500}
+.sumaxis .ends{display:flex;justify-content:space-between}
+.sumaxis.ticks{margin-top:8px;color:var(--ink);font-weight:700;font-size:14px}
+.sumaxis.ticks .ends{margin:0 -5px}
+.sumaxis.ticks .ends span{width:10px;text-align:center}
+.sumkey{font-size:13px;color:var(--sub);font-weight:500;margin-top:14px;display:flex;align-items:center;gap:10px}
+.sumkey .mk{display:inline-block;width:4px;height:18px;background:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 8px;align-items:start}
+.grp{border:1px solid var(--line);border-top:8px solid var(--ink);padding:18px 18px 12px;background:#fff}
+.grp.f1{border-top-color:var(--a)}.grp.f2{border-top-color:var(--b)}.grp.f3{border-top-color:var(--c)}
+.grp .nm{font-family:var(--mincho);font-weight:700;font-size:19px;margin-bottom:6px}
+.grp .ds{font-size:15px;line-height:1.8;color:var(--ink)}
+details.ansd{margin-top:10px;border-top:1px solid var(--line)}
+details.ansd summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--sub);padding:9px 0}
+ul.ansl{list-style:none;padding:0;margin:0}
+ul.ansl li{border-top:1px solid #e3e8ee;padding:9px 0;font-size:14px;line-height:1.65}
+ul.ansl .lvl{display:block;font-size:13px;font-weight:700;margin-bottom:2px}
+.meter{display:inline-flex;gap:2px;margin-right:8px;vertical-align:-1px}
+.meter i{display:block;width:9px;height:9px;background:#d5dbe4}
+.grp.f1 .meter i.on{background:var(--a)}.grp.f2 .meter i.on{background:var(--b)}.grp.f3 .meter i.on{background:var(--c)}
+.pull{font-family:var(--mincho);font-weight:700;font-size:19px;line-height:1.85;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:22px 0;margin:36px 0 22px}
+.pull.ask{margin:30px 0 8px}
+.expl p{line-height:1.95}
+.caution{font-size:15px;color:var(--ink);background:var(--soft);border-left:6px solid var(--shu);padding:14px 18px;margin:20px 0;line-height:1.8}
+.save{border:1px solid var(--line);background:var(--soft);padding:18px 20px;margin-top:30px}
+.save .fh{font-size:14px;font-weight:700;margin-bottom:10px}
+.save .btnrow{margin-top:0}
 
-.btnrow{display:flex;gap:14px;align-items:center;margin:38px 0 0;flex-wrap:wrap}
-button.go{font-family:var(--mincho);font-size:16px;font-weight:500;background:var(--ink);color:var(--paper);
-  border:none;padding:14px 34px;cursor:pointer;letter-spacing:.06em;transition:.2s}
-button.go:hover{background:var(--shu)}
-button.go[disabled]{background:rgba(26,29,36,.2);cursor:not-allowed}
-button.ghost{font-family:var(--mincho);font-size:15px;background:transparent;color:var(--sub);
-  border:1px solid var(--rule);padding:13px 24px;cursor:pointer;transition:.2s}
-button.ghost:hover{border-color:var(--ink);color:var(--ink)}
-.counter{font-family:var(--latin);font-style:italic;font-size:17px;color:var(--kin)}
+/* 書籍と末尾 */
+.bookfoot{max-width:860px;margin:28px auto 0;background:var(--navy);color:#fff;padding:26px 48px;display:grid;grid-template-columns:92px 1fr;gap:26px;align-items:center}
+.bookfoot .cover{display:block;width:92px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.bookfoot .tcover{width:92px;height:130px;background:#fff;color:var(--ink);border-left:7px solid var(--shu);display:none;align-items:center;justify-content:center}
+.bookfoot.nocover .tcover{display:flex}
+.bookfoot .tcover b{font-family:var(--mincho);font-weight:900;font-size:15px;writing-mode:vertical-rl;letter-spacing:.06em;white-space:nowrap}
+.bookfoot h4{font-family:var(--mincho);font-weight:700;font-size:22px;margin:0 0 4px;letter-spacing:.04em}
+.bookfoot p{margin:0;font-size:15px;line-height:1.8;color:#e6ecf5}
+footer{max-width:860px;margin:0 auto;padding:26px 48px 70px;font-size:14px;color:var(--sub);line-height:1.85}
+footer h5{font-size:14px;font-weight:700;color:var(--ink);margin:16px 0 2px}
+footer p{margin:0 0 6px}
+footer a{color:var(--ink);font-weight:700;text-underline-offset:3px}
 
-.reveal{border:1px solid var(--rule);background:rgba(255,255,255,.55);padding:26px 30px;margin:24px 0}
-.reveal .lbl{font-family:var(--gothic);font-size:11.5px;letter-spacing:.1em;color:var(--sub);margin-bottom:7px}
-.reveal .nm{font-size:20px;font-weight:600;margin-bottom:7px}
-.reveal .ds{font-size:15px;color:var(--sub);line-height:1.8}
-.reveal.f1{border-left:4px solid var(--ai)}
-.reveal.f2{border-left:4px solid var(--midori)}
-.reveal.f3{border-left:4px solid var(--kin)}
-
-.chartbox{margin:30px 0;text-align:center}
-.legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;
-  font-family:var(--gothic);font-size:12px;color:var(--sub);margin-top:14px}
-.legend i{display:inline-block;width:20px;height:0;border-top-width:2.5px;vertical-align:middle;margin-right:7px}
-
-table.score{width:100%;border-collapse:collapse;margin:26px 0;font-size:15.5px}
-table.score th{font-family:var(--gothic);font-size:12px;font-weight:500;color:var(--sub);
-  text-align:left;padding:0 10px 10px 0;border-bottom:1px solid var(--rule)}
-table.score td{padding:14px 10px 14px 0;border-bottom:1px solid var(--rule2)}
-table.score td.v{font-family:var(--latin);font-size:22px;color:var(--shu);white-space:nowrap}
-table.score td.nm{font-weight:500}
-
-.bar{height:7px;background:rgba(26,29,36,.08);position:relative;margin-top:9px;width:100%}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ai);display:block}
-.bar em{position:absolute;top:-4px;bottom:-4px;width:1.5px;background:var(--shu)}
-
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
-.pair>div{border:1px solid var(--rule);padding:22px 24px;background:rgba(255,255,255,.5)}
-.pair .h{font-size:17px;font-weight:600;margin-bottom:8px}
-.pair .n{font-family:var(--latin);font-size:31px;color:var(--shu);line-height:1.2}
-.pair .c{font-size:14px;color:var(--sub);line-height:1.75;margin-top:9px}
-
-ol.rank{list-style:none;padding:0;margin:20px 0;counter-reset:r}
-ol.rank li{counter-increment:r;display:flex;align-items:center;gap:16px;border:1px solid var(--rule);
-  background:rgba(255,255,255,.55);padding:15px 20px;margin-bottom:10px;cursor:grab;font-size:16.5px}
-ol.rank li::before{content:counter(r);font-family:var(--latin);font-style:italic;font-size:22px;
-  color:var(--shu);min-width:22px}
-ol.rank li.drag{opacity:.4}
-ol.rank li .hint{margin-left:auto;font-family:var(--gothic);font-size:11px;color:var(--sub)}
-
-textarea{width:100%;font-family:var(--mincho);font-size:16px;line-height:1.9;color:var(--ink);
-  background:rgba(255,255,255,.6);border:1px solid var(--rule);padding:15px 17px;resize:vertical;min-height:110px}
-textarea:focus{outline:none;border-color:var(--shu)}
-label.fld{display:block;font-size:16.5px;font-weight:500;margin:26px 0 9px}
-
-.pull{font-family:var(--mincho);font-size:18px;line-height:1.95;border-top:1px solid var(--ink);
-  border-bottom:1px solid var(--ink);padding:24px 0;margin:36px 0;color:var(--ink)}
-.caution{font-size:14px;color:var(--sub);border-left:3px solid var(--shu);padding:4px 0 4px 16px;margin:24px 0;line-height:1.8}
-.modebox{border:1px solid var(--rule);background:rgba(255,255,255,.45);padding:20px 22px;margin:22px 0 28px}
-.formbox{border:1px solid var(--rule);background:rgba(255,255,255,.45);padding:22px 24px;margin:20px 0 14px}
-.formbox .fh{font-family:var(--gothic);font-size:11.5px;letter-spacing:.1em;color:var(--sub);margin-bottom:9px}
-.fcopy{font-size:15.5px;line-height:1.85;color:var(--ink);border-left:3px solid var(--kin);
-  padding:2px 0 2px 14px;margin-bottom:20px;user-select:all}
-a.formlink{display:inline-block;font-family:var(--mincho);font-size:16px;font-weight:500;
-  background:var(--ink);color:var(--paper);text-decoration:none;
-  padding:14px 34px;letter-spacing:.06em;transition:.2s}
-a.formlink:hover{background:var(--shu)}
-.modebox .modehead{font-size:15px;font-weight:600;margin-bottom:10px}
-.modechoices{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-.modebtn.sel{border-color:var(--shu);color:var(--shu);background:rgba(177,74,58,.055);font-weight:500}
-.legend .bandkey{display:inline-block;width:20px;height:9px;background:rgba(160,132,64,.12);border:1px solid rgba(160,132,64,.28);vertical-align:middle;margin-right:7px}
-.bookmap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}
-.bookmap>div{border:1px solid var(--rule);background:rgba(255,255,255,.45);padding:16px 18px}
-.bookmap .bh{font-weight:600;font-size:15.5px;margin-bottom:5px}
-.bookmap .bd{font-size:13.5px;color:var(--sub);line-height:1.7}
-@media(max-width:640px){.bookmap{grid-template-columns:1fr}}
-
-footer{border-top:1px solid var(--rule);margin-top:56px;padding-top:22px;
-  font-size:13px;color:var(--sub);line-height:1.85}
-footer .src{font-family:var(--latin);font-style:italic;font-size:15px;color:var(--kin)}
-
-@media(max-width:640px){
-  body{font-size:16px}.wrap{padding:0 18px 90px}h1{font-size:26px}h2{font-size:21px}
-  .pair{grid-template-columns:1fr}.colhead{width:46px}.opt{width:24px;height:24px}
-  table.items td.stmt{font-size:15px;padding-right:8px}
-  .stepbar{gap:26px;margin:22px 0 36px}
-  .stepbar span{flex:0 0 auto;min-width:106px;font-size:10.5px;padding:9px 10px}
-  .stepbar span:not(:last-child)::after{right:-21px;font-size:18px}
+@media screen and (max-width:760px){
+  .hero{padding:34px 18px 78px}
+  .hero-in{grid-template-columns:1fr;gap:26px}
+  .hero h1{font-size:30px}
+  .book{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;text-align:left}
+  .book .cover,.book .tcover{width:76px;margin:0}
+  .book .tcover{height:108px;padding:10px 6px 8px;border-left-width:6px}
+  .book .tcover b{font-size:12.5px;letter-spacing:.04em}.book .tcover i{display:none}
+  .sheet{padding:0 16px 40px;margin-top:-48px}
+  .steps{margin:0 -16px 28px}
+  h2{font-size:23px}h3{font-size:19px}
+  .qh{grid-template-columns:38px 1fr}
+  .qno{font-size:22px}.qt{font-size:17px}
+  .opts{margin-left:0;gap:5px}
+  .opt{font-size:12px;min-height:58px;padding:4px 1px;border-width:2px}
+  .opt .w{display:none}.opt .n{display:inline}
+  .q.miss{box-shadow:-16px 0 0 #fff4f2,16px 0 0 #fff4f2}
+  .headline{margin:6px -16px 22px;padding:20px 16px;font-size:18px;border-left-width:8px}
+  .summary{padding:18px 16px 14px}
+  .sumrow{grid-template-columns:1fr;gap:6px}
+  .sumaxis{grid-template-columns:1fr}.sumaxis .sp{display:none}
+  .cards{grid-template-columns:1fr}
+  .pull{font-size:17px}
+  .bookfoot{padding:22px 16px;grid-template-columns:76px 1fr;gap:16px}
+  .bookfoot .cover,.bookfoot .tcover{width:76px}.bookfoot .tcover{height:108px}.bookfoot .tcover b{font-size:12.5px;letter-spacing:.04em}
+  footer{padding:22px 16px 56px}
+  .progress-in{padding:8px 16px}
+  button.go{width:100%}
 }
-@page{size:A4;margin:14mm 14mm 16mm}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4;margin:11mm 13mm}
 @media print{
-  body{background:#fff;font-size:10.5pt}
-  .stepbar,.btnrow,button,#printnote,#printnote2,.formbox.savebox{display:none!important}
-  a.formlink{background:none!important;color:var(--ink)!important;padding:0!important;
-    text-decoration:underline}
-  a.formlink::after{content:"　" attr(href)}
-  section.step{display:none!important;border:none!important;animation:none!important}
+  /* PDFで保存：A4一枚に収める */
+  body{background:#fff;font-size:8.3pt;line-height:1.55}
+  .fbline{display:none}
+  .progress,.steps,.btnrow,button,.save,.confirm,.book,.lede,details.ansd,.bookfoot>div:first-child{display:none!important}
+  section.step{display:none!important}
   body.print-result #s2{display:block!important}
-  body.print-full #s2,
-  body.print-full #s3{display:block!important}
-  body.print-full #s2{break-after:page;page-break-after:always}
-  .wrap{max-width:100%;padding:0}
-  header.masthead{padding:0 0 18px;margin-bottom:18px}
-  h1{font-size:24px}
-  h2{font-size:20px}
-  h3{break-after:avoid-page;page-break-after:avoid}
-  .reveal,.pair>div,.bookmap>div,.caution,.q0{
-    break-inside:avoid;page-break-inside:avoid
-  }
-  .resultgrid{grid-template-columns:1fr 1fr;gap:14px}
+  .hero{background:#fff;color:var(--ink);border-bottom:1.5pt solid var(--ink);padding:0 0 5pt}
+  .hero-in{display:block;max-width:100%}
+  .hero h1{font-size:17pt;margin:0;line-height:1.3}
+  .hero .byline{color:var(--ink);font-size:8pt;margin:2pt 0 0}
+  .hero .byline br{display:none}
+  .printdate{display:inline}
+  .sheet{margin:0;padding:0;box-shadow:none;max-width:100%}
+  h2{font-size:12.5pt;margin:7pt 0 4pt}
+  h3{font-size:10.5pt;margin:7pt 0 2pt}
+  p{margin:0 0 5pt}
+  .headline{font-size:11pt;line-height:1.55;margin:0 0 6pt;padding:6pt 12pt;border-left-width:6pt}
+  .summary{padding:7pt 14pt 6pt;margin:6pt 0 7pt;border-width:1.2pt}
+  .sumrow,.sumaxis{grid-template-columns:150pt 1fr;gap:12pt}
+  .sumrow{padding:3pt 0}
+  .sumrow .sn{font-size:10.5pt}
+  .chip{font-size:8pt;padding:0 7pt}
+  .sumbar{height:11pt}
+  .sumbar em{top:-4pt;bottom:-4pt;width:2.4pt;margin-left:-1.2pt}
+  .sumaxis{font-size:7.5pt}.sumaxis.ticks{font-size:8pt;margin-top:4pt}
+  .sumkey{font-size:7.5pt;margin-top:3pt}.sumkey .mk{width:2.4pt;height:10pt}
+  .cards{grid-template-columns:repeat(3,1fr);gap:8pt;margin:0}
+  .grp{padding:6pt 10pt;border-top-width:4pt}
+  .grp .nm{font-size:11pt;margin-bottom:2pt}
+  .grp .ds{font-size:8.4pt;line-height:1.6}
+  .pull{font-size:10pt;line-height:1.6;padding:5pt 0;margin:8pt 0 6pt;border-width:1.2pt}
+  .pull.ask{margin:7pt 0 3pt}
+  .expl p{line-height:1.65}
+  .caution{font-size:7.8pt;padding:4pt 10pt;margin:4pt 0;border-left-width:4pt}
+  .bookfoot{display:block;background:#fff;color:var(--ink);border-top:1pt solid var(--ink);margin:7pt 0 0;padding:4pt 0 0;max-width:100%}
+  .bookfoot h4{display:inline;font-size:10pt;margin:0 8pt 0 0}
+  .bookfoot p{display:inline;color:var(--ink);font-size:8.4pt}
+  .bookfoot p br{display:none}
+  .bookfoot .b2{margin-left:8pt}
+  footer h5{display:none}
+  footer{padding:4pt 0 0;max-width:100%;font-size:7.4pt;line-height:1.5}
+  footer h5{font-size:7.4pt;margin:4pt 0 0}
+  footer p{margin:0}
+  .summary,.grp,.caution,.pull{break-inside:avoid}
+  .headline,.sumbar,.sumbar i,.sumbar em,.sumkey .mk,.chip.hi,.grp{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-.resultgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start;margin:26px 0 8px}
-.resultgrid .cards{display:flex;flex-direction:column;gap:13px}
-.reveal{margin:0}
-.reveal .nm{font-size:18px;margin-bottom:5px}
-.reveal .ds{font-size:14px;line-height:1.75}
-.reveal{padding:18px 20px}
-hr.sep{border:none;border-top:1px solid var(--rule);margin:46px 0 0}
-@media(max-width:720px){.resultgrid{grid-template-columns:1fr}}
-@media print{.resultgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body class="answering">
 
-<header class="masthead">
-  <p class="eyebrow">Faculty Dean Mindset — a sheet for dialogue</p>
-  <h1>学部長マインドセット可視化シート<span class="ver">ver.1.8</span></h1>
-  <p class="lede">学部の教育について、自分は何を大切にしているのか。第1問と16の問いに答えると、三つのマインドセットの傾向が、全国の学部長を対象とした意識調査（本調査）に回答した156名の学部長と比べた形で可視化されます。</p>
-  <p class="byline">山本啓一（北陸大学経済経営学部）　／　『学部長の教科書』（玉川大学出版部）連動企画</p>
-  <p class="meta">改訂日 2026年9月4日　／　本調査＝全国学部長調査（回答160名のうち、マインドセット項目に回答した156名を集計）</p>
+<div class="progress" aria-hidden="true"><div class="progress-in"><span id="progtxt">回答済み 0 / 16</span><div class="track"><i id="progbar"></i></div></div></div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1><span>学部長マインドセット</span><span>可視化シート</span></h1>
+      <p class="lede">あなたが「学部長」という立場に置かれているとします。その立場からみて、学部教育に関して自分が何を重視しているのかを可視化するためのシートです。設問に回答すると、その結果が三つのマインドセットとして整理されます。なお、学科長など、学位プログラムの責任者の方は、ご自身の立場で答えてください。</p>
+      <p class="byline">山本啓一（北陸大学経済経営学部）<br>ver.1.0　公開日 2027年1月31日<span class="printdate" id="printdate"></span></p>
+    </div>
+    <aside class="book" id="book1">
+      <img class="cover" src="cover.jpg" alt="『学部長の教科書』の書影" onerror="this.parentNode.classList.add('nocover');this.remove()">
+      <div class="tcover" aria-hidden="true"><b>学部長の教科書</b><i>山本啓一</i></div>
+      <p><b>『学部長の教科書』</b>山本啓一 著<br>玉川大学出版部<br>連動企画</p>
+    </aside>
+  </div>
 </header>
 
-<nav class="stepbar" id="bar" aria-label="回答の進行ステップ">
-  <span>Ⅰ　第1問</span><span>Ⅱ　16の問い</span><span>Ⅲ　結果を見る</span><span>Ⅳ　振り返る</span>
-</nav>
+<main class="sheet">
+<nav class="steps" id="bar" aria-label="回答の進行ステップ"><span>Ⅰ　設問</span><span>Ⅱ　結果</span></nav>
 
-<!-- 0 -->
-<section class="step active" id="s0">
-  <h2><span class="num">Ⅰ</span>第1問</h2>
-  <div class="modebox">
-    <div class="modehead">どの立場で答えますか</div>
-    <p class="note">回答する立場によって、問いの読み方と結果の意味が少し変わります。最も近いものを選んでください。</p>
-    <div class="modechoices">
-      <button class="ghost modebtn sel" data-mode="selfDean">自分自身が学部長として</button>
-      <button class="ghost modebtn" data-mode="imagined">学部長ではないが、学部長の立場を想定して</button>
-      <button class="ghost modebtn" data-mode="other">身近な学部長を想定して</button>
-    </div>
-    <p class="note" id="modenote">以下の問いには、学部長としてのご自身の考えとしてお答えください。</p>
-  </div>
-  <p id="q0intro">まずは、深く考えすぎず、直感でお答えください。</p>
-  <div class="q0">
-    <div class="qtext" id="q0text">学部の教育を組み立てるうえで、どちらをより重視すべきだと思いますか。</div>
-    <button class="choice" data-v="dp">学部全体で共有するディプロマ・ポリシー（DP）</button>
-    <button class="choice" data-v="sp">それぞれの教員が持つ専門性</button>
-    <button class="choice" data-v="mid">どちらか一方とは決められない</button>
-  </div>
-  <div class="btnrow"><button class="go" id="g0" disabled>次へ進む</button></div>
-</section>
-
-<!-- 1 -->
-<section class="step" id="s1">
-  <h2><span class="num">Ⅱ</span>16の問いに答える</h2>
-  <p id="itemsIntro">以下の16項目について、それぞれご自身の考えにどの程度当てはまるかをお答えください。中間の選択肢（「どちらとも言えない」）は設けていません。</p>
-  <p class="note" id="itemsNote">あまり考え込みすぎず、最初の感覚にもっとも近いものを選んでください。迷った場合も、より近いと感じるほうで構いません。</p>
-  <table class="items"><thead><tr>
-    <th class="stmt"></th>
-    <th class="colhead">当てはまる</th><th class="colhead">やや<br>当てはまる</th>
-    <th class="colhead">あまり当て<br>はまらない</th><th class="colhead">当ては<br>まらない</th>
-  </tr></thead><tbody id="tb"></tbody></table>
-  <div class="btnrow">
-    <button class="go" id="g1" disabled>回答を確定する</button>
+<section class="step active" id="s1">
+  <h2>設問</h2>
+  <p id="itemsIntro">以下の設問について、学部長として考えた場合、あなた自身はどの程度当てはまるか（どの程度そう思うか）をお答えください。あまり深く考えず、直感で答えてください。</p>
+  <div id="qs"></div>
+  <div class="confirm">
+    <button class="go" id="g1">回答を確定する</button>
     <span class="counter" id="cnt">0 / 16</span>
+    <p class="warn" id="warn" role="status"></p>
   </div>
 </section>
 
-<!-- 2 -->
 <section class="step" id="s2">
-  <h2 id="resultTitle"><span class="num">Ⅲ</span>あなたのマインドセットの傾向</h2>
-  <p id="resultIntro">三角形は、本調査に回答した156名の学部長の自己回答分布に照らした、あなたの位置です。外側ほど、その傾向が相対的に高いことを示します。</p>
-  <div class="resultgrid">
-    <div><svg id="radar" width="100%" viewBox="0 0 420 400" role="img" aria-label="三つのマインドセットの強さを示す三角形"></svg>
-      <div class="legend"><span id="mineLegend"><i style="border-top:2.5px solid #2c4a6e"></i>あなた</span><span><i style="border-top:2.5px dashed #5b5f66"></i>本調査回答者の中央値</span><span><i class="bandkey"></i>各軸の中央50％</span></div>
-    </div>
-    <div class="cards">
-      <div class="reveal f1"><div class="nm">A 教マネ重視</div>
-        <div class="ds">三つのポリシーを軸に、学部の教育を組織的・制度的に組み立てていく考え方です。「学生が何を身につけて卒業するか」を出発点に考えます。</div></div>
-      <div class="reveal f2"><div class="nm">B 専門性尊重</div>
-        <div class="ds">学問分野の体系や、教員一人ひとりの専門性と裁量を尊重する考え方です。「教員の代表」としての意識とも重なります。</div></div>
-      <div class="reveal f3"><div class="nm">C 調整重視</div>
-        <div class="ds">学部の代表として、全学執行部と教授会の双方に働きかけ、両者をつないでいこうとする考え方です。</div></div>
-    </div>
+  <h2 id="resultTitle">あなたのマインドセットの傾向</h2>
+  <p class="headline" id="headline"></p>
+  <p id="resultIntro">設問への回答を、三種類のマインドセットごとに整理しました。棒が長いほど、その考え方に含まれる設問に「当てはまる」と答えていることを示します。縦の線は、全国の学部長を対象とした調査（156名）の中央値です。</p>
+  <div class="summary" id="summary"></div>
+  <div class="cards" id="groups"></div>
+
+  <div class="pull">この三つの考え方は、一人の学部長の中にすべて存在します。どれか一つが強ければよい、弱ければ悪いというものではありません。</div>
+  <div class="expl">
+    <p>教マネ重視のマインドセットは、これからの学部長に求められる考え方です。ただし、教マネ重視だけが強い場合、専門性への敬意が欠けていないかは確認する必要があります。専門性尊重は、教学マネジメントの妨げになる古い考え方だと思われがちです。しかし、教員の専門性を尊重しないまま教学マネジメントを進めても、学部の教員の理解や協力は得られにくいでしょう。調整重視も、強ければよいとは言えません。反対意見を受け止めて合意点を探るための調整もあれば、対立を避けるための調整もあるからです。</p>
+    <p>学部長に求められるのは、自分の現在のマインドセットを無理に変えることではありません。これまで培ってきた考え方をもとに、幅を広げることです。三つの考え方を、場面に応じて組み合わせて使えるようになることを目指してください。</p>
   </div>
-  <table class="score"><thead><tr><th>マインドセット</th><th id="scoreHead">あなたのスコア</th></tr></thead><tbody id="sc"></tbody></table>
-  <p class="note" style="margin:-14px 0 26px">左の棒は、本調査に回答した156名のなかでの位置です。左端がもっとも低く、右端がもっとも高い。赤い線が中央値にあたります。</p>
-  <div class="caution" id="imaginedCaution" style="display:none">学部長の立場を想定した回答は、実際の職務行動や適性を測るものではありません。本調査の学部長本人による自己回答と比べながら、自分ならどう考えるかを振り返るための参考プロフィールです。</div>
-  <div class="caution" id="otherCaution" style="display:none">第三者回答は、その学部長本人のマインドセットを客観的に測定するものではありません。「あなたからはどう見えているか」を可視化した参考プロフィールです。可能であれば本人の自己回答と見比べ、見え方の一致やずれを対話の材料にしてください。</div>
-  <div id="q0back" class="q0" style="padding:24px 28px"></div>
-  <div class="pull">三角形の形は、三つの傾向のバランスを表しています。どれか一つが高ければよい、低ければ悪いというものではありません。</div>
-
-  <hr class="sep">
-  <h3>専門性尊重の二つの側面</h3>
-  <p>「専門性尊重」には、さらに二つの側面があります。一つは、専門性を教育の原理として重んじる考え方。もう一つは、個々の教員の裁量を守ろうとする考え方です。本調査では、この二つは「教マネ重視」との関係が異なっていました。</p>
-  <div class="chartbox"><svg id="layerchart" width="100%" viewBox="0 0 420 186" role="img" aria-label="二つの側面が本調査回答者の中央値からどれだけ離れているかを示す図"></svg></div>
-  <p class="note">図は、本調査回答者の中央値からの距離です。下のカードの判定は、三つのマインドセットと同じく、156名のなかでの位置から出しています。</p>
-  <div class="pair">
-    <div><div class="h">専門性重視の教育観</div><div class="n" id="p2a">–</div>
-      <div class="c">学問分野の体系を、教育を組み立てる原理として重んじる考え方です。本調査では、この傾向が強い学部長ほど「教マネ重視」も高い傾向がみられました。二つは両立します。</div></div>
-    <div><div class="h">教員の裁量尊重</div><div class="n" id="p2b">–</div>
-      <div class="c">個々の教員の裁量や学部の利益を守ることを優先する考え方です。本調査では、この傾向が強い学部長ほど「教マネ重視」は低い傾向がみられました。</div></div>
-  </div>
-  <div class="caution">同じ「専門性の尊重」でも、その中身は一様ではありません。どちらが正しい、間違っているというものでもありません。自分がどちらに寄りやすいかを知っておくと、教員との対話や協働を考える手がかりになります。</div>
-
-  <h3>この結果を本で読み返す</h3>
-  <div class="bookmap">
-    <div><div class="bh">A 教マネ重視</div><div class="bd">DPそのものを立てるのは第二章「教育ミッションの再定義」、それをカリキュラムに落とすのは第五章「学部長のマネジメント」。第六章のマインドセットの議論もあわせて。</div></div>
-    <div><div class="bh">B 専門性尊重</div><div class="bd">第六章「学部長はいかに成長するか」。専門性を弱めるのではなく、教学マネジメントとどう統合するかを扱います。</div></div>
-    <div><div class="bh">C 調整重視</div><div class="bd">第六章の調整重視の両義性と、終章の「上へのマネジメント」の議論へ。</div></div>
-    <div><div class="bh">考え方の違いとの向き合い方</div><div class="bd">第六章の「可視化」と「棚上げ」。違いを消すのではなく、対話できる状態をつくるための議論です。</div></div>
-  </div>
-
-  <div class="btnrow">
-    <button class="go" id="g2">Ⅳ　結果を手がかりに振り返る</button>
-  </div>
-  <div class="formbox savebox" style="margin-top:28px">
-    <div class="fh">結果を保存する</div>
-    <p class="note">ここでは、Ⅲ「結果を見る」の内容だけを保存します。</p>
-    <div class="btnrow" style="margin-top:12px">
-      <button class="ghost" id="dlResult">画像（PNG）で保存</button>
-      <button class="ghost" onclick="printSheet('result')">PDFで保存</button>
-    </div>
-  </div>
-  <p class="note" id="printnote">PDF保存では、ブラウザの印刷画面で「PDFとして保存」を選び、「ヘッダーとフッター」をオフにすると、日時・ファイル名・URLは表示されません。</p>
-</section>
-
-<!-- 3 -->
-<section class="step" id="s3">
-  <h2><span class="num">Ⅳ</span>結果を手がかりに振り返る</h2>
-  <p id="reflectIntro">ここからは、結果を手がかりに、ご自身の経験や学部の状況を振り返ってみてください。正解はありません。入力した内容が外部に送信・保存されることもありません。</p>
-
-  <div id="selfReflect">
-    <label class="fld">三つのうち、相対的に高く表れたのはどの傾向でしたか。その背景には、どのような経験があると思いますか。</label>
-    <textarea placeholder="たとえば、指導した学生、影響を受けた同僚、うまくいかなかった経験など。"></textarea>
-
-    <label class="fld">相対的に低く表れた傾向を、強く持っている同僚を一人思い浮かべてみてください。その人は、どのような経験や立場から、そう考えているのでしょうか。</label>
-    <textarea placeholder=""></textarea>
-
-    <label class="fld">いまの学部の状況に照らしたとき、この結果をどのように受けとめますか。</label>
-    <textarea placeholder=""></textarea>
-
-    <label class="fld">いまの学部の課題に向き合ううえで、普段の自分とは違うどの視点を借りるとよいでしょうか。</label>
-    <textarea placeholder=""></textarea>
-  </div>
-
-  <div id="imaginedReflect" style="display:none">
-    <label class="fld">学部長の立場を想定したとき、相対的に高く表れたのはどの傾向でしたか。なぜそのように答えたと思いますか。</label>
-    <textarea placeholder=""></textarea>
-
-    <label class="fld">現在の立場やこれまでの経験のうち、今回の回答に影響していそうなものはありますか。</label>
-    <textarea placeholder=""></textarea>
-
-    <label class="fld">実際に学部長になったとしたら、今回の結果とは違う判断をしそうな場面はありますか。</label>
-    <textarea placeholder=""></textarea>
-
-    <label class="fld">学部の課題に向き合ううえで、普段の自分とは違うどの視点を借りるとよいでしょうか。</label>
-    <textarea placeholder=""></textarea>
-  </div>
-
-  <div id="otherReflect" style="display:none">
-    <label class="fld">その学部長について、相対的に高く見えたのはどの傾向でしたか。どのような言動からそう感じましたか。</label>
-    <textarea placeholder=""></textarea>
-
-    <label class="fld">本人がこのシートに回答した場合、あなたの見立てとどこが違うと思いますか。なぜそう考えますか。</label>
-    <textarea placeholder=""></textarea>
-
-    <label class="fld">あなた自身が同じシートに回答した場合、その学部長との違いはどこに表れそうですか。</label>
-    <textarea placeholder=""></textarea>
-
-    <label class="fld">その違いについて、どのテーマから話してみると学部運営に役立ちそうですか。</label>
-    <textarea placeholder=""></textarea>
-  </div>
+  <div class="pull ask">いまの学部の課題を進めるうえで、三つのうちどのマインドセットを、もう少し意識するとよいでしょうか。</div>
 
   <h3>この結果の使い方</h3>
-  <p>この結果は、一人で見るだけでなく、対話の材料として使うとより意味が見えてきます。学部長同士で見せ合うほか、学部長本人と学長・副学長・同僚などがそれぞれ回答し、結果を見比べる使い方もできます。重要なのは、どちらの回答が「正しいか」を決めることではなく、なぜ見え方が違うのかを言葉にすることです。</p>
-  <div class="caution">本シートは、学部長としての能力・適性・優劣を判定する心理検査ではありません。第三者が回答する場合も、本人の了解のもとで対話に用いることを想定しています。人事評価、選考、査定、序列化のためには使用しないでください。</div>
+  <p>この結果は、同僚や他の学部長と見せ合い、話し合う材料にすると、より意味が見えてきます。どちらが正しいかを決めるのではなく、なぜ考え方が違うのかを言葉にしてみてください。</p>
+  <div class="caution">本シートは、学部長としての能力・適性・優劣を判定する心理検査ではありません。人事評価、選考、査定、序列化のためには使用しないでください。</div>
 
-  <h3>使ってみた感想をお聞かせください</h3>
-  <p>このシートは試作版です。使ってみてどうだったか、結果をどう受けとめたかを教えていただけると、次の版をつくるときの手がかりになります。回答は任意です。</p>
-  <div class="formbox">
-    <div class="fh">感想フォームに進む前に</div>
-    <p class="note">結果を添えたい場合は、この画面の末尾にある「結果と振り返りを保存する」から画像を保存しておくと便利です。画像を添付できない場合に備えて、結果の控えも用意しています。</p>
-    <div class="fcopy" id="formcopy">回答を確定すると、ここに結果が表示されます。</div>
-    <div class="copyrow">
-      <button class="ghost" id="copyResult" type="button">控えをコピー</button>
-      <span class="copymsg" id="copyMsg" aria-live="polite"></span>
-    </div>
-    <a class="formlink" href="https://forms.gle/Jo9Psza2KCcvS8Wr9" target="_blank" rel="noopener">感想フォームを開く</a>
-  </div>
-  <p class="note">フォームはGoogleフォームで、別の画面で開きます。<strong>送信されるのは、フォームに入力した内容だけです。</strong>このシート上の16の回答や、上に書き込んだ振り返りが自動で送られることはありません。</p>
-
-  <div class="formbox savebox" style="margin-top:30px">
-    <div class="fh">結果と振り返りを保存する</div>
-    <p class="note">Ⅲの結果に、この画面で記入した振り返りを加えて保存します。</p>
-    <div class="btnrow" style="margin-top:12px">
-      <button class="ghost" id="dlFull">画像（PNG）で保存</button>
-      <button class="ghost" onclick="printSheet('full')">PDFで保存</button>
+  <div class="save">
+    <div class="fh">結果を保存する</div>
+    <div class="btnrow">
+      <button class="ghost" id="dlResult">画像（PNG）で保存</button>
+      <button class="ghost" onclick="printSheet()">PDFで保存</button>
     </div>
   </div>
-  <p class="note" id="printnote2">PDF保存では、ブラウザの印刷画面で「PDFとして保存」を選び、「ヘッダーとフッター」をオフにすると、日時・ファイル名・URLは表示されません。</p>
   <div class="btnrow">
+    <button class="ghost" id="b2">前のページに戻る</button>
     <button class="ghost" onclick="location.reload()">最初からやり直す</button>
   </div>
-  <footer>
-    <p class="src">制作</p>
-    <p>本シートは、山本啓一（北陸大学経済経営学部）が作成した、『学部長の教科書』（玉川大学出版部）の連動企画です。JSPS科研費 25K06382 の助成を受けた研究にもとづいています。感想フォームの回答は、本シートの改訂と本研究のために用います。</p>
-    <p class="src">調査データについて</p>
-    <p>本シートは、全国の学部長を対象とした意識調査の分析にもとづく試作版です。比較に用いているのは、マインドセット項目に回答した156名の学部長本人による自己回答の分布です。数値は暫定値であり、今後の分析によって変更される可能性があります。</p>
-    <p>回答内容は、このブラウザ上でのみ処理され、外部に送信・保存されることはありません。また、本シートは心理検査ではなく、学部長の人事評価・業績評価・選考への利用を目的としたものではありません。</p>
-  </footer>
+</section>
+</main>
+
+<section class="bookfoot" id="book2">
+  <div>
+    <img class="cover" src="cover.jpg" alt="『学部長の教科書』の書影" onerror="this.closest('.bookfoot').classList.add('nocover');this.remove()">
+    <div class="tcover" aria-hidden="true"><b>学部長の教科書</b></div>
+  </div>
+  <div>
+    <h4>『学部長の教科書』</h4>
+    <p>山本啓一 著　玉川大学出版部<br><span class="b2">三つのマインドセットについては、本書の第六章で説明しています。</span></p>
+  </div>
 </section>
 
-</div>
+<footer>
+  <h5>制作</h5>
+  <p>本シートは、山本啓一（北陸大学経済経営学部）が作成した、『学部長の教科書』（玉川大学出版部）の連動企画です。JSPS科研費 25K06382 の助成を受けた研究にもとづいています。</p>
+  <h5>調査データについて</h5>
+  <p>設問は、全国の学部長を対象とした意識調査で用いた項目です。三つのマインドセットへの分類は、156名の学部長の回答の分析にもとづいています。回答内容は、このブラウザ上でのみ処理され、外部に送信・保存されることはありません。</p>
+  <p class="fbline">使ってみた感想をお寄せいただける場合は、<a href="https://forms.gle/whyfGx5oqV7FkKVD9" target="_blank" rel="noopener">こちらのフォーム</a>からお願いします（任意）。</p>
+</footer>
+
 <script>
-const NORM={
- F1:{med:4.29,n:156,h:[[1.57,1],[2.43,2],[2.86,5],[3,3],[3.29,3],[3.43,3],[3.57,5],[3.71,14],[3.86,10],[4,8],[4.14,10],[4.29,22],[4.33,1],[4.43,18],[4.5,2],[4.57,14],[4.67,1],[4.71,12],[4.83,2],[4.86,5],[5,15]]},
- F2:{med:3.5,n:156,h:[[1.33,1],[1.5,1],[1.83,2],[2,1],[2.17,2],[2.33,2],[2.5,4],[2.67,7],[2.83,13],[3,16],[3.17,12],[3.2,1],[3.33,14],[3.5,23],[3.67,24],[3.83,7],[4,13],[4.17,7],[4.33,2],[4.5,3],[4.67,1]]},
- F3:{med:4.67,n:155,h:[[2.33,1],[3,1],[3.33,6],[3.67,17],[4,22],[4.33,24],[4.67,31],[5,53]]}
-};
-const LAYER={a:{med:4.0,n:156,items:['MS14','MS18'],h:[[1,1],[1.5,1],[2,3],[2.5,4],[3,6],[3.5,29],[4,47],[4.5,38],[5,27]]},b:{med:3.0,n:155,items:['MS15','MS17','MS22','MS23'],h:[[1,1],[1.5,1],[1.75,5],[2,8],[2.25,13],[2.5,15],[2.75,20],[3,25],[3.25,23],[3.5,24],[3.75,9],[4,6],[4.25,1],[4.5,2],[4.75,2]]}};
 const NAME={F1:'A 教マネ重視',F2:'B 専門性尊重',F3:'C 調整重視'};
 
 const ITEMS=[
@@ -445,7 +324,14 @@ const ITEMS=[
  {id:'MS10',f:'F1',t:'組織的な教育力が向上すれば、学部学生全体の質が向上していく'}
 ];
 
-const ans={}; let q0=null, mode='selfDean', mine=[], sc={}, layA=0, layB=0;
+// 全国の学部長を対象とした調査（156名）の度数分布（値と人数）と中央値。5点満点。
+const NORM={
+ F1:{med:4.29,n:156,h:[[1.57,1],[2.43,2],[2.86,5],[3,3],[3.29,3],[3.43,3],[3.57,5],[3.71,14],[3.86,10],[4,8],[4.14,10],[4.29,22],[4.33,1],[4.43,18],[4.5,2],[4.57,14],[4.67,1],[4.71,12],[4.83,2],[4.86,5],[5,15]]},
+ F2:{med:3.5,n:156,h:[[1.33,1],[1.5,1],[1.83,2],[2,1],[2.17,2],[2.33,2],[2.5,4],[2.67,7],[2.83,13],[3,16],[3.17,12],[3.2,1],[3.33,14],[3.5,23],[3.67,24],[3.83,7],[4,13],[4.17,7],[4.33,2],[4.5,3],[4.67,1]]},
+ F3:{med:4.67,n:155,h:[[2.33,1],[3,1],[3.33,6],[3.67,17],[4,22],[4.33,24],[4.67,31],[5,53]]}
+};
+
+const ans={};
 const $=s=>document.querySelector(s);
 const steps=[...document.querySelectorAll('section.step')];
 const bars=[...document.querySelectorAll('#bar span')];
@@ -454,376 +340,166 @@ function show(i,scroll){
   bars.forEach((b,j)=>{
     b.classList.toggle('on',j===i);
     b.classList.toggle('done',j<i);
-    if(j===i){ b.setAttribute('aria-current','step'); }
-    else{ b.removeAttribute('aria-current'); }
+    if(j===i){ b.setAttribute('aria-current','step'); } else { b.removeAttribute('aria-current'); }
   });
-  if(scroll!==false) window.scrollTo({top:0,behavior:'smooth'});
+  document.body.classList.toggle('answering',i===0);
+  if(scroll!==false) window.scrollTo({top:0});
 }
-function applyMode(){
-  const other=mode==='other';
-  const imagined=mode==='imagined';
-  const selfDean=mode==='selfDean';
+show(0,false);
 
-  $('#modenote').textContent=other
-    ? '以下の問いには、「その学部長はどう考えているように見えるか」という立場からお答えください。'
-    : imagined
-      ? '以下の問いには、「自分が学部長だったらどう考えるか」を想定してお答えください。'
-      : '以下の問いには、学部長としてのご自身の考えとしてお答えください。';
-
-  $('#q0intro').textContent=other
-    ? 'まずは、その学部長がどちらをより重視しているように見えるか、直感でお答えください。'
-    : imagined
-      ? 'まずは、自分が学部長だったらどう考えるか、深く考えすぎず直感でお答えください。'
-      : 'まずは、深く考えすぎず、直感でお答えください。';
-
-  $('#q0text').textContent=other
-    ? 'その学部長は、学部の教育を組み立てるうえで、どちらをより重視しているように見えますか。'
-    : imagined
-      ? '自分が学部長だとしたら、学部の教育を組み立てるうえで、どちらをより重視すると思いますか。'
-      : '学部の教育を組み立てるうえで、どちらをより重視すべきだと思いますか。';
-
-  $('#itemsIntro').textContent=other
-    ? '以下の16項目について、その学部長がどの程度そう考えているように見えるかをお答えください。中間の選択肢（「どちらとも言えない」）は設けていません。'
-    : imagined
-      ? '以下の16項目について、自分が学部長だったらどの程度そう考えるかをお答えください。中間の選択肢（「どちらとも言えない」）は設けていません。'
-      : '以下の16項目について、それぞれ学部長としてのご自身の考えにどの程度当てはまるかをお答えください。中間の選択肢（「どちらとも言えない」）は設けていません。';
-
-  $('#itemsNote').textContent=other
-    ? '実際に見聞きした言動を思い浮かべ、もっとも近いものを選んでください。推測しにくい項目も、現時点でより近いと感じるほうで構いません。'
-    : 'あまり考え込みすぎず、最初の感覚にもっとも近いものを選んでください。迷った場合も、より近いと感じるほうで構いません。';
-
-  $('#resultTitle').innerHTML=other
-    ? '<span class="num">Ⅲ</span>あなたから見た学部長のマインドセット'
-    : imagined
-      ? '<span class="num">Ⅲ</span>学部長の立場を想定したマインドセット'
-      : '<span class="num">Ⅲ</span>あなたのマインドセットの傾向';
-
-  $('#mineLegend').innerHTML='<i style="border-top:2.5px solid #2c4a6e"></i>'+
-    (other?'あなたから見た学部長':imagined?'学部長を想定したあなた':'あなた');
-
-  $('#scoreHead').textContent=other?'見立てたスコア':imagined?'想定したスコア':'あなたのスコア';
-
-  $('#otherCaution').style.display=other?'block':'none';
-  $('#imaginedCaution').style.display=imagined?'block':'none';
-  $('#selfReflect').style.display=selfDean?'block':'none';
-  $('#imaginedReflect').style.display=imagined?'block':'none';
-  $('#otherReflect').style.display=other?'block':'none';
-
-  $('#reflectIntro').textContent=other
-    ? 'ここからは、結果を手がかりに、「その学部長がどう見えているか」と、本人の自己認識との違いを考えてみてください。入力した内容が外部に送信・保存されることはありません。'
-    : imagined
-      ? 'ここからは、学部長の立場を想定して答えた結果を手がかりに、ご自身の経験や考え方を振り返ってみてください。入力した内容が外部に送信・保存されることはありません。'
-      : 'ここからは、結果を手がかりに、学部長としてのご自身の経験や学部の状況を振り返ってみてください。正解はありません。入力した内容が外部に送信・保存されることもありません。';
-}
-document.querySelectorAll('.modebtn').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.modebtn').forEach(x=>x.classList.remove('sel'));
-  b.classList.add('sel'); mode=b.dataset.mode; applyMode();
-});
-applyMode();
-show(0,false);   // 読み込み直後も現在地（第1問）を反転表示にする
-
-document.querySelectorAll('#s0 .choice').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#s0 .choice').forEach(x=>x.classList.remove('sel'));
-  b.classList.add('sel'); q0=b.dataset.v; $('#g0').disabled=false;
-});
-$('#g0').onclick=()=>show(1);
-
-const tb=$('#tb');
-const LV={4:'当てはまる',3:'やや当てはまる',2:'あまり当てはまらない',1:'当てはまらない'};
-// 並び順は固定。三つのマインドセットが交互に来るよう組んであり、
-// 第1問と内容の近いMS15は、いちばん遠い15番目に置いている。
+// 選択肢は調査票と同じ五段階（当てはまる＝5 … 当てはまらない＝1）
+const LV={5:'当てはまる',4:'やや当てはまる',3:'どちらとも言えない',2:'あまり当てはまらない',1:'当てはまらない'};
+const LW={5:'当てはまる',4:'やや<wbr>当てはまる',3:'どちらとも<wbr>言えない',2:'あまり<wbr>当てはまらない',1:'当てはまらない'};
+const LN={5:'当て<br>はまる',4:'やや当て<br>はまる',3:'どちらとも<br>言えない',2:'あまり当て<br>はまらない',1:'当ては<br>まらない'};
+const qs=$('#qs');
+// 並び順は固定。三つのマインドセットが交互に来るよう組んである。
 ITEMS.forEach((it,no)=>{
-  const tr=document.createElement('tr'); tr.dataset.id=it.id;
-  tr.innerHTML='<td class="stmt"><span class="qno">'+(no+1)+'</span>'+it.t+'</td>'+[4,3,2,1].map(v=>
-    '<td><button class="opt" aria-label="設問'+(no+1)+'　'+it.t+'：'+LV[v]+'" data-v="'+v+'"></button></td>').join('');
-  tb.appendChild(tr);
+  const d=document.createElement('div'); d.className='q'; d.dataset.id=it.id;
+  d.innerHTML='<div class="qh"><span class="qno">'+(no+1)+'</span><p class="qt" id="qt'+no+'">'+it.t+'</p></div>'+
+    '<div class="opts" role="group" aria-labelledby="qt'+no+'">'+[5,4,3,2,1].map(v=>
+      '<button type="button" class="opt" data-v="'+v+'" aria-pressed="false" aria-label="'+LV[v]+'"><span class="w">'+LW[v]+'</span><span class="n">'+LN[v]+'</span></button>').join('')+'</div>';
+  qs.appendChild(d);
 });
-tb.addEventListener('click',e=>{
-  const b=e.target.closest('.opt'); if(!b)return;
-  const tr=b.closest('tr');
-  tr.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
-  b.classList.add('sel'); tr.classList.add('answered');
-  ans[tr.dataset.id]=+b.dataset.v;
+function updateCount(){
   const c=Object.keys(ans).length;
-  $('#cnt').textContent=c+' / 16'; $('#g1').disabled=c<16;
+  $('#cnt').textContent=c+' / 16';
+  $('#progtxt').textContent='回答済み '+c+' / 16';
+  $('#progbar').style.width=(c/16*100)+'%';
+  if(c===16) $('#warn').textContent='';
+}
+qs.addEventListener('click',e=>{
+  const b=e.target.closest('.opt'); if(!b)return;
+  const q=b.closest('.q');
+  q.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  q.classList.add('done'); q.classList.remove('miss');
+  ans[q.dataset.id]=+b.dataset.v;
+  updateCount();
 });
 
-// 四段階の選択肢は、調査票の同じ言葉が持つ値に対応させる（直線で引き伸ばさない）
-const V={4:5,3:4,2:2,1:1};
-// 全国の学部長の分布のなかでの位置。NORM には個々の回答ではなく度数分布表（値と人数）を持たせている
-const pctIn=(h,n,x)=>{let lo=0,eq=0;for(const r of h){if(r[0]<x)lo+=r[1];else if(r[0]===x)eq+=r[1];}return (lo+eq/2)/n*100;};
-const pctOf=(f,x)=>pctIn(NORM[f].h,NORM[f].n,x);
-const facMean=f=>{const xs=ITEMS.filter(i=>i.f===f).map(i=>V[ans[i.id]]);return xs.reduce((a,b)=>a+b,0)/xs.length;};
-const subMean=ids=>{const xs=ids.map(i=>V[ans[i]]);return xs.reduce((a,b)=>a+b,0)/xs.length;};
-const band=x=>x<20?'かなり低い':x<40?'やや低い':x<=60?'中央値付近':x<=80?'やや高い':'かなり高い';
+const facMean=f=>{const xs=ITEMS.filter(i=>i.f===f).map(i=>ans[i.id]);return xs.reduce((a,b)=>a+b,0)/xs.length;};
+// 棒の長さ：その考え方に含まれる設問への回答の平均（調査票と同じ5点満点）。
+const barPct=f=>Math.round((facMean(f)-1)/4*100);
+const medPct=f=>(NORM[f].med-1)/4*100;
+// 調査の分布のなかでの位置（同じ値の人は半分ずつ上下に数える）。上位3割なら「高め」、下位3割なら「低め」。
+const posOf=f=>{const x=facMean(f);let below=0,eq=0;NORM[f].h.forEach(([v,c])=>{if(Math.abs(v-x)<0.006)eq+=c;else if(v<x)below+=c;});return (below+eq/2)/NORM[f].n;};
+const levelOf=f=>{const p=posOf(f);return p>=0.7?'高め':p<=0.3?'低め':'同じくらい';};
+const LVCLS={'高め':'hi','同じくらい':'mid','低め':'lo'};
+const headline=()=>'学部長調査の中央値と比べると、'+['F1','F2','F3'].map(f=>NAME[f]+'は'+levelOf(f)).join('、')+'です。';
+const sortIds=ids=>ids.slice().sort((p,q)=>ans[q]-ans[p]);
 
-function drawRadar(el,you,other){
-  const cx=210,cy=205,R=145;
-  const ax=[[0,-1],[.866,.5],[-.866,.5]];
-  const lab=['A 教マネ重視','B 専門性尊重','C 調整重視'];
-  const pt=(v,i)=>[cx+ax[i][0]*R*(v/100),cy+ax[i][1]*R*(v/100)];
-  const poly=vs=>vs.map((v,i)=>pt(Math.max(v,4),i).join(',')).join(' ');
-  let s='';
-  // 各軸の25〜75パーセンタイルを薄い帯で示す（単純な多変量の「正常範囲」を意味しない）
-  s+='<path d="M'+poly([75,75,75]).replace(/ /g,'L')+'ZM'+poly([25,25,25]).replace(/ /g,'L')+'Z" fill="rgba(160,132,64,.10)" fill-rule="evenodd" stroke="none"/>';
-  [25,50,75,100].forEach(r=>{
-    s+='<polygon points="'+[0,1,2].map(i=>[cx+ax[i][0]*R*r/100,cy+ax[i][1]*R*r/100].join(',')).join(' ')+
-       '" fill="none" stroke="rgba(26,29,36,.13)" stroke-width="'+(r===100?1.2:.6)+'"/>';
-  });
-  [0,1,2].forEach(i=>{
-    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+ax[i][0]*R)+'" y2="'+(cy+ax[i][1]*R)+'" stroke="rgba(26,29,36,.13)" stroke-width=".6"/>';
-    s+='<text x="'+(cx+ax[i][0]*(R+42))+'" y="'+(cy+ax[i][1]*(R+42)+5)+'" text-anchor="middle" font-family="\'Noto Serif JP\',serif" font-size="15" fill="#1a1d24">'+lab[i]+'</text>';
-  });
-  s+='<polygon points="'+poly(other)+'" fill="none" stroke="#5b5f66" stroke-width="2.5" stroke-dasharray="6 4"/>';
-  s+='<polygon points="'+poly(you)+'" fill="rgba(44,74,110,.13)" stroke="#2c4a6e" stroke-width="2.5" stroke-linejoin="round"/>';
-  [0,1,2].forEach(i=>{const p=pt(Math.max(you[i],4),i);
-    s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="#2c4a6e"/>';});
-  el.innerHTML=s;
+function renderSummary(){
+  $('#summary').innerHTML=['F1','F2','F3'].map((f,n)=>{
+    const lv=levelOf(f);
+    return '<div class="sumrow f'+(n+1)+'"><div class="sn">'+NAME[f]+'<span class="chip '+LVCLS[lv]+'">'+lv+'</span></div>'+
+      '<div class="sumbar"><i style="width:'+barPct(f)+'%"></i><em style="left:'+medPct(f)+'%"></em></div></div>';
+  }).join('')+
+    '<div class="sumaxis ticks"><span class="sp"></span><div class="ends"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>'+
+    '<div class="sumaxis"><span class="sp"></span><div class="ends"><span>当てはまらない</span><span>当てはまる</span></div></div>'+
+    '<div class="sumkey"><span class="mk"></span>学部長調査（156名）の中央値</div>';
+  $('#headline').textContent=headline();
 }
-
-function drawLayer(a,b){
-  const rows=[{n:'専門性重視の教育観',v:a,m:LAYER.a.med,c:'#1b6b4d'},
-              {n:'教員の裁量尊重',v:b,m:LAYER.b.med,c:'#a08440'}];
-  const cx=210, unit=105, ymax=1.6;
-  let s='';
-  rows.forEach((r,i)=>{
-    const y=52+i*66;
-    const d=Math.max(-ymax,Math.min(ymax,r.v-r.m));
-    const x=cx+d*unit;
-    s+='<text x="30" y="'+(y-16)+'" font-family="\'Noto Serif JP\',serif" font-size="15" fill="#1a1d24">'+r.n+'</text>';
-    s+='<text x="390" y="'+(y-16)+'" text-anchor="end" font-family="\'Cormorant Garamond\',serif" font-size="19" fill="'+r.c+'">'+r.v.toFixed(1)+'</text>';
-    s+='<line x1="30" y1="'+y+'" x2="390" y2="'+y+'" stroke="rgba(26,29,36,.13)" stroke-width="6" stroke-linecap="round"/>';
-    s+='<line x1="'+cx+'" y1="'+(y-13)+'" x2="'+cx+'" y2="'+(y+13)+'" stroke="rgba(26,29,36,.3)" stroke-width="1"/>';
-    if(Math.abs(x-cx)>1.5)
-      s+='<line x1="'+cx+'" y1="'+y+'" x2="'+x+'" y2="'+y+'" stroke="'+r.c+'" stroke-width="6" stroke-linecap="round"/>';
-    s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+r.c+'" stroke="#f6f2ea" stroke-width="2"/>';
-  });
-  s+='<text x="30" y="176" font-family="\'Noto Sans JP\',sans-serif" font-size="11.5" fill="#5b5f66">中央値より低い</text>';
-  s+='<text x="210" y="176" text-anchor="middle" font-family="\'Noto Sans JP\',sans-serif" font-size="11.5" fill="#5b5f66">本調査回答者の中央値</text>';
-  s+='<text x="390" y="176" text-anchor="end" font-family="\'Noto Sans JP\',sans-serif" font-size="11.5" fill="#5b5f66">中央値より高い</text>';
-  $('#layerchart').innerHTML=s;
+function renderGroups(){
+  const DESC={
+    F1:'学修者本位の教育を重視し、三つのポリシーをもとに学部の教育を組み立てようとする考え方です。',
+    F2:'学問分野や教員の専門性を重視し、学部や個々の教員の自律性を守ろうとする考え方です。',
+    F3:'学部の代表者として、全学執行部と教授会の双方に働きかけ、学部の内外をつなごうとする考え方です。'};
+  const row=id=>{const v=ans[id];
+    return '<li><span class="lvl"><span class="meter" aria-hidden="true">'+[1,2,3,4,5].map(k=>'<i'+(k<=v?' class="on"':'')+'></i>').join('')+'</span>'+LV[v]+'</span>'+ITEMS.find(i=>i.id===id).t+'</li>';};
+  $('#groups').innerHTML=['F1','F2','F3'].map((f,n)=>{
+    const ids=ITEMS.filter(i=>i.f===f).map(i=>i.id);
+    return '<div class="grp f'+(n+1)+'"><div class="nm">'+NAME[f]+'</div><div class="ds">'+DESC[f]+'</div>'+
+      '<details class="ansd"><summary>設問ごとの回答</summary><ul class="ansl">'+sortIds(ids).map(row).join('')+'</ul></details></div>';
+  }).join('');
 }
 
 $('#g1').onclick=()=>{
-  ['F1','F2','F3'].forEach(f=>sc[f]=facMean(f));
-  mine=['F1','F2','F3'].map(f=>pctOf(f,sc[f]));
-  drawRadar($('#radar'),mine,[50,50,50]);
-  $('#sc').innerHTML=['F1','F2','F3'].map((f,i)=>
-    '<tr><td class="nm">'+NAME[f]+'<div class="bar"><i style="width:'+mine[i]+'%"></i><em style="left:50%"></em></div></td>'+
-    '<td class="v">'+sc[f].toFixed(1)+
-    '<div style="font-family:var(--mincho);font-size:13.5px;color:var(--sub);margin-top:5px">本調査回答者の中央値 '+NORM[f].med.toFixed(1)+'</div>'+
-    '<div style="font-family:var(--mincho);font-size:14.5px;color:var(--ink);margin-top:3px">'+band(mine[i])+'</div></td></tr>').join('');
-
-  layA=subMean(LAYER.a.items); layB=subMean(LAYER.b.items);
-  drawLayer(layA,layB);
-  const pairHTML=(v,med,col,pct)=>'<span style="color:'+col+'">'+v.toFixed(1)+'</span>'+
-    '<div style="font-family:var(--mincho);font-size:13.5px;color:var(--sub);margin-top:5px">本調査回答者の中央値 '+med.toFixed(1)+'</div>'+
-    '<div style="font-family:var(--mincho);font-size:14.5px;color:var(--ink);margin-top:3px">'+band(pct)+'</div>';
-  // 判定は三つのマインドセットと同じく、本調査の分布のなかでの位置（百分位）で行う
-  $('#p2a').innerHTML=pairHTML(layA,LAYER.a.med,'#1b6b4d',pctIn(LAYER.a.h,LAYER.a.n,layA));
-  $('#p2b').innerHTML=pairHTML(layB,LAYER.b.med,'#a08440',pctIn(LAYER.b.h,LAYER.b.n,layB));
-
-  const txt={dp:'学部全体で共有するディプロマ・ポリシー（DP）',sp:'それぞれの教員が持つ専門性',mid:'どちらか一方とは決められない'}[q0];
-  const gap=mine[0]-mine[1];
-  const lean=Math.abs(gap)<10?'教マネ重視と専門性尊重がほぼ同じ位置':gap>0?'教マネ重視が専門性尊重より相対的に高い':'専門性尊重が教マネ重視より相対的に高い';
-  $('#q0back').innerHTML='<div style="font-family:var(--gothic);font-size:11.5px;letter-spacing:.1em;color:#5b5f66;margin-bottom:8px">最初の問いを、もう一度見る</div>'+
-    '<div style="font-size:18px;font-weight:500;line-height:1.7;margin-bottom:12px">最初に選んだのは「'+txt+'」でした。</div>'+
-    '<div style="font-size:15px;color:#5b5f66;line-height:1.85">16項目への回答を本調査の分布に照らすと、<strong style="font-weight:500;color:#1a1d24">'+lean+'</strong>という形になりました。これは素点の大小ではなく、156名のなかでの位置の比較です。最初の一問ではDPと専門性を二つの選択肢として示しましたが、実際のマインドセットは単純な二項対立ではありません。下の「専門性尊重の二つの側面」も見ながら、最初の直感を捉え直してみてください。</div>';
-  $('#resultIntro').textContent=mode==='other'
-    ? '三角形は、あなたから見たその学部長の回答を、本調査に回答した156名の学部長本人の自己回答分布に照らした位置です。客観的な順位ではなく、対話のための参考値と見てください。'
-    : mode==='imagined'
-      ? '三角形は、学部長の立場を想定したあなたの回答を、本調査に回答した156名の学部長本人の自己回答分布に照らした位置です。実際の学部長としての評価ではなく、考え方を振り返る参考値です。'
-      : '三角形は、本調査に回答した156名の学部長の自己回答分布に照らした、あなたの位置です。外側ほど、その傾向が相対的に高いことを示します。';
-  const modeLabel=mode==='other'?'第三者回答':mode==='imagined'?'学部長を想定':'自己回答';
-  $('#formcopy').textContent=modeLabel+'　'+['F1','F2','F3'].map((f,i)=>
-    NAME[f]+' '+sc[f].toFixed(1)+'（'+band(mine[i])+'）').join('　／　');
-  show(2);
-};
-$('#g2').onclick=()=>show(3);
-
-async function copyResultText(){
-  const txt=$('#formcopy').textContent.trim();
-  if(!txt || txt.startsWith('回答を確定すると')){
-    $('#copyMsg').textContent='先に16の問いへの回答を確定してください。';
+  const left=ITEMS.filter(i=>!(i.id in ans));
+  if(left.length){
+    document.querySelectorAll('.q').forEach(q=>q.classList.toggle('miss',!(q.dataset.id in ans)));
+    $('#warn').textContent='まだ答えていない設問が'+left.length+'問あります。色の付いた設問に答えてください。';
+    document.querySelector('.q.miss').scrollIntoView({block:'center'});
     return;
   }
-  let ok=false;
-  try{
-    if(navigator.clipboard && window.isSecureContext){
-      await navigator.clipboard.writeText(txt);
-      ok=true;
-    }
-  }catch(e){}
-  if(!ok){
-    const ta=document.createElement('textarea');
-    ta.value=txt;
-    ta.setAttribute('readonly','');
-    ta.style.position='fixed';
-    ta.style.opacity='0';
-    document.body.appendChild(ta);
-    ta.select();
-    try{ok=document.execCommand('copy');}catch(e){}
-    ta.remove();
-  }
-  $('#copyMsg').textContent=ok?'コピーしました。感想フォームにそのまま貼り付けられます。':'コピーできませんでした。控えの文字列を長押ししてコピーしてください。';
-  if(ok){
-    setTimeout(()=>{ $('#copyMsg').textContent=''; },3500);
-  }
-}
-$('#copyResult').onclick=copyResultText;
+  renderSummary();
+  renderGroups();
+  show(1);
+};
+$('#b2').onclick=()=>show(0);
 
-function printSheet(scope='result'){
-  document.body.classList.remove('print-result','print-full');
-  document.body.classList.add(scope==='full' ? 'print-full' : 'print-result');
-  const cleanup=()=>{
-    document.body.classList.remove('print-result','print-full');
-  };
-  window.addEventListener('afterprint',cleanup,{once:true});
+function printSheet(){
+  $('#printdate').textContent='　／　出力 '+new Date().toLocaleDateString('ja-JP');
+  document.body.classList.add('print-result');
+  window.addEventListener('afterprint',()=>document.body.classList.remove('print-result'),{once:true});
   window.print();
 }
 
-// 結果・振り返りを画像として保存
-function visibleReflectionBlock(){
-  if(mode==='other') return $('#otherReflect');
-  if(mode==='imagined') return $('#imaginedReflect');
-  return $('#selfReflect');
-}
-function reflectionEntries(){
-  const box=visibleReflectionBlock();
-  const labels=[...box.querySelectorAll('label.fld')];
-  const areas=[...box.querySelectorAll('textarea')];
-  return labels.map((l,i)=>({q:l.textContent.trim(),a:(areas[i]?.value||'').trim()||'（未記入）'}));
-}
-function wrapCanvas(ctx,text,maxWidth){
-  const out=[];
-  String(text).split('\n').forEach(par=>{
-    if(par===''){out.push('');return;}
-    let line='';
-    [...par].forEach(ch=>{
-      const test=line+ch;
-      if(line && ctx.measureText(test).width>maxWidth){out.push(line);line=ch;}
-      else line=test;
-    });
-    if(line) out.push(line);
-  });
-  return out;
-}
+// 結果を一枚の画像として保存
 function drawWrapped(ctx,text,x,y,maxWidth,lineH){
-  const lines=wrapCanvas(ctx,text,maxWidth);
-  lines.forEach(line=>{ctx.fillText(line,x,y);y+=lineH;});
+  let line='';
+  [...String(text)].forEach(ch=>{
+    if(line && ctx.measureText(line+ch).width>maxWidth){ctx.fillText(line,x,y);y+=lineH;line=ch;}
+    else line+=ch;
+  });
+  if(line){ctx.fillText(line,x,y);y+=lineH;}
   return y;
 }
-function saveMindsetImage(includeReflection){
-  const W=860;
-  const refl=includeReflection?reflectionEntries():[];
-  const modeText='回答の立場　'+(mode==='other'?'第三者回答（身近な学部長を想定）':mode==='imagined'?'学部長を想定':'自己回答（学部長本人）');
-  // 振り返りの高さは、実際に折り返した行数から決める（文字数の見積もりでは改行が数えられない）
-  let extra=0;
-  if(includeReflection){
-    const mc=document.createElement('canvas').getContext('2d');
-    const MF="'Noto Serif JP','Hiragino Mincho ProN',serif";
-    extra=24+42+38;
-    refl.forEach(r=>{
-      mc.font='15px '+MF;
-      extra+=25+wrapCanvas(mc,r.q,W-112).length*24+10+wrapCanvas(mc,r.a,W-132).length*25+34;
-    });
-    extra+=40;
-  }
-  const H=includeReflection?1020+extra:1020;
+const GCOL={F1:'#1f4e9c',F2:'#1a7a50',F3:'#c2740a'};
+// 高さは内容で変わるので、同じ手順を二度通す（一度目は高さを測るだけ）。
+function paintSheet(x,W){
+  const M="'Zen Old Mincho','Noto Serif JP','Hiragino Mincho ProN',serif";
+  const G="'Zen Kaku Gothic New','Noto Sans JP','Hiragino Sans',sans-serif";
+  x.textAlign='left';
+  x.fillStyle='#12284b'; x.fillRect(0,0,W,96);
+  x.fillStyle='#d23c2a'; x.fillRect(0,96,W,5);
+  x.fillStyle='#ffffff'; x.font='700 26px '+M;
+  x.fillText('学部長マインドセット可視化シート',48,58);
+  x.fillStyle='#465264'; x.font='14px '+G;
+  x.fillText('ver.1.0　公開日 2027年1月31日　／　出力 '+new Date().toLocaleDateString('ja-JP'),48,134);
 
+  let y=180;
+  x.fillStyle='#0f1b2d'; x.font='700 19px '+M;
+  y=drawWrapped(x,headline(),48,y,W-96,32);
+  y+=26;
+  const bx=250,bw=W-48-bx;
+  ['F1','F2','F3'].forEach(f=>{
+    x.fillStyle='#0f1b2d'; x.font='700 16px '+G; x.fillText(NAME[f],48,y);
+    x.fillStyle='#465264'; x.font='13px '+G; x.fillText(levelOf(f),48+x.measureText('').width+150,y);
+    x.fillStyle='#dde3eb'; x.fillRect(bx,y-17,bw,22);
+    x.fillStyle=GCOL[f]; x.fillRect(bx,y-17,bw*barPct(f)/100,22);
+    x.fillStyle='#ffffff'; x.fillRect(bx+bw*medPct(f)/100-4,y-23,8,34);
+    x.fillStyle='#0f1b2d'; x.fillRect(bx+bw*medPct(f)/100-2,y-23,4,34);
+    y+=42;
+  });
+  x.fillStyle='#0f1b2d'; x.font='700 13px '+G; x.textAlign='center';
+  for(let k=0;k<5;k++){ x.fillText(String(k+1),bx+bw*k/4,y-8); }
+  x.textAlign='left'; y+=16;
+  x.fillStyle='#465264'; x.font='12px '+G;
+  x.fillText('当てはまらない',bx,y-4);
+  x.textAlign='right'; x.fillText('当てはまる',W-48,y-4); x.textAlign='left';
+  y+=22;
+  x.fillStyle='#0f1b2d'; x.fillRect(bx,y-13,4,16);
+  x.fillStyle='#465264'; x.fillText('学部長調査（156名）の中央値',bx+12,y);
+  y+=46;
+  x.fillStyle='#465264'; x.font='12px '+G;
+  x.fillText('山本啓一（北陸大学経済経営学部）／『学部長の教科書』（玉川大学出版部）連動企画／JSPS科研費 25K06382',48,y);
+  y+=20;
+  x.fillText('心理検査ではありません。人事評価・業績評価・選考を目的としたものでもありません。',48,y);
+  return y+34;
+}
+function saveMindsetImage(){
+  const W=860;
+  const H=Math.ceil(paintSheet(document.createElement('canvas').getContext('2d'),W));
   const c=document.createElement('canvas');
   c.width=W*2; c.height=H*2;
   const x=c.getContext('2d'); x.scale(2,2);
-  const M="'Noto Serif JP','Hiragino Mincho ProN',serif";
-
-  x.fillStyle='#f6f2ea'; x.fillRect(0,0,W,H);
-  x.fillStyle='#1a1d24'; x.font='24px '+M;
-  x.fillText('学部長マインドセット可視化シート',56,68);
-  const tw0=x.measureText('学部長マインドセット可視化シート').width;
-  x.fillStyle='#a08440'; x.font='italic 17px "Cormorant Garamond",serif';
-  x.fillText('ver.1.8',56+tw0+14,68);
-  x.strokeStyle='#1a1d24'; x.lineWidth=1.5;
-  x.beginPath(); x.moveTo(56,86); x.lineTo(W-56,86); x.stroke();
-  x.fillStyle='#5b5f66'; x.font='14px '+M;
-  x.fillText('改訂日 2026年9月4日　／　出力 '+new Date().toLocaleDateString('ja-JP'),56,110);
-  x.fillText(modeText,56,132);
-
-  const cx=W/2, cy=330, R=175, ax=[[0,-1],[.866,.5],[-.866,.5]];
-  const lab=['A 教マネ重視','B 専門性尊重','C 調整重視'];
-  const poly=(vs)=>{x.beginPath();vs.forEach((v,i)=>{
-    const r=R*Math.max(v,4)/100, px=cx+ax[i][0]*r, py=cy+ax[i][1]*r;
-    i?x.lineTo(px,py):x.moveTo(px,py);});x.closePath();};
-
-  poly([75,75,75]); x.fillStyle='rgba(160,132,64,.10)'; x.fill();
-  poly([25,25,25]); x.fillStyle='#f6f2ea'; x.fill();
-  [25,50,75,100].forEach(r=>{poly([r,r,r]);x.strokeStyle='rgba(26,29,36,.16)';x.lineWidth=r===100?1.2:.6;x.stroke();});
-  ax.forEach((a,i)=>{
-    x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+a[0]*R,cy+a[1]*R);
-    x.strokeStyle='rgba(26,29,36,.16)';x.lineWidth=.6;x.stroke();
-    x.fillStyle='#1a1d24';x.font='15px '+M;x.textAlign='center';
-    x.fillText(lab[i],cx+a[0]*(R+46),cy+a[1]*(R+46)+6);x.textAlign='left';
-  });
-  poly([50,50,50]); x.strokeStyle='#5b5f66'; x.lineWidth=2; x.setLineDash([6,4]); x.stroke(); x.setLineDash([]);
-  poly(mine); x.fillStyle='rgba(44,74,110,.13)'; x.fill();
-  x.strokeStyle='#2c4a6e'; x.lineWidth=2.5; x.stroke();
-
-  let y=560;
-  ['F1','F2','F3'].forEach((f,i)=>{
-    x.fillStyle='#1a1d24'; x.font='16px '+M; x.fillText(NAME[f],56,y);
-    x.fillStyle='#b14a3a'; x.font='20px '+M; x.fillText(sc[f].toFixed(1),330,y);
-    x.fillStyle='#5b5f66'; x.font='14px '+M;
-    x.fillText('本調査回答者の中央値 '+NORM[f].med.toFixed(1),390,y);
-    x.fillStyle='#1a1d24'; x.fillText(band(mine[i]),575,y);
-    x.fillStyle='rgba(26,29,36,.10)'; x.fillRect(56,y+10,W-112,5);
-    x.fillStyle='#2c4a6e'; x.fillRect(56,y+10,(W-112)*mine[i]/100,5);
-    y+=64;
-  });
-
-  y+=16; x.fillStyle='#1a1d24'; x.font='18px '+M; x.fillText('専門性尊重の二つの側面',56,y); y+=34;
-  [['専門性重視の教育観',layA,LAYER.a.med,'#1b6b4d'],['教員の裁量尊重',layB,LAYER.b.med,'#a08440']].forEach(r=>{
-    x.fillStyle='#1a1d24'; x.font='15px '+M; x.fillText(r[0],56,y);
-    x.fillStyle=r[3]; x.font='18px '+M; x.textAlign='right'; x.fillText(r[1].toFixed(1),W-56,y); x.textAlign='left';
-    const ty=y+22, tx0=56, tw=W-112, tcx=tx0+tw/2;
-    x.fillStyle='rgba(26,29,36,.10)'; x.fillRect(tx0,ty-3,tw,6);
-    const d=Math.max(-1.6,Math.min(1.6,r[1]-r[2])), px=tcx+d*(tw/2/1.6);
-    x.fillStyle=r[3]; x.fillRect(Math.min(tcx,px),ty-3,Math.abs(px-tcx),6);
-    x.beginPath(); x.arc(px,ty,7,0,6.29); x.fillStyle=r[3]; x.fill();
-    x.strokeStyle='rgba(26,29,36,.35)'; x.lineWidth=1;
-    x.beginPath(); x.moveTo(tcx,ty-11); x.lineTo(tcx,ty+11); x.stroke();
-    x.fillStyle='#5b5f66'; x.font='12px '+M;
-    x.fillText('本調査回答者の中央値 '+r[2].toFixed(1),tcx-62,ty+30);
-    y+=84;
-  });
-
-  if(includeReflection){
-    y+=24;
-    x.strokeStyle='rgba(26,29,36,.25)'; x.lineWidth=1;
-    x.beginPath();x.moveTo(56,y);x.lineTo(W-56,y);x.stroke();
-    y+=42;
-    x.fillStyle='#1a1d24';x.font='22px '+M;x.fillText('Ⅳ　振り返り',56,y);y+=38;
-
-    refl.forEach((r,idx)=>{
-      x.fillStyle='#a08440';x.font='13px '+M;x.fillText('問い '+(idx+1),56,y);y+=25;
-      x.fillStyle='#1a1d24';x.font='15px '+M;
-      y=drawWrapped(x,r.q,56,y,W-112,24);
-      y+=10;
-      x.fillStyle='#5b5f66';x.font='15px '+M;
-      y=drawWrapped(x,r.a,76,y,W-132,25);
-      y+=34;
-    });
-  }
-
-  x.fillStyle='#5b5f66'; x.font='12px '+M;
-  x.fillText('山本啓一（北陸大学経済経営学部）／『学部長の教科書』（玉川大学出版部）連動企画／JSPS科研費 25K06382',56,H-46);
-  x.fillText('本調査の学部長本人による自己回答データにもとづく試作版。心理検査・人事評価・業績評価・選考を目的としたものではありません。',56,H-26);
-
+  x.fillStyle='#ffffff'; x.fillRect(0,0,W,H);
+  paintSheet(x,W);
   const a=document.createElement('a');
-  a.download=includeReflection?'学部長マインドセット_結果と振り返り.png':'学部長マインドセット_結果.png';
+  a.download='学部長マインドセット_結果.png';
   a.href=c.toDataURL('image/png'); a.click();
 }
-$('#dlResult').onclick=()=>saveMindsetImage(false);
-$('#dlFull').onclick=()=>saveMindsetImage(true);
-
+$('#dlResult').onclick=saveMindsetImage;
 </script>
 </body>
 </html>
