@@ -254,7 +254,7 @@ footer a{color:var(--ink);font-weight:700;text-underline-offset:3px}
 <section class="step" id="s2">
   <h2 id="resultTitle">あなたのマインドセットの傾向</h2>
   <p class="headline" id="headline"></p>
-  <p id="resultIntro">設問への回答を、三種類のマインドセットごとに整理しました。棒が長いほど、その考え方に含まれる設問に「当てはまる」と答えていることを示します。縦の線は、全国の学部長を対象とした調査（156名）の中央値です。</p>
+  <p id="resultIntro">設問への回答を、三種類のマインドセットごとに整理しました。棒が長いほど、その考え方に含まれる設問に「当てはまる」と答えていることを示します。縦の線は、全国の学部長を対象とした調査（156名）の中央値です。なお、調整重視は、調査でも多くの学部長が高い値でした。そのため、棒が長くても「低め」と表示されることがあります。</p>
   <div class="summary" id="summary"></div>
   <div class="cards" id="groups"></div>
 
@@ -265,8 +265,6 @@ footer a{color:var(--ink);font-weight:700;text-underline-offset:3px}
   </div>
   <div class="pull ask">いまの学部の課題を進めるうえで、三つのうちどのマインドセットを、もう少し意識するとよいでしょうか。</div>
 
-  <h3>この結果の使い方</h3>
-  <p>この結果は、同僚や他の学部長と見せ合い、話し合う材料にすると、より意味が見えてきます。どちらが正しいかを決めるのではなく、なぜ考え方が違うのかを言葉にしてみてください。</p>
   <div class="caution">本シートは、学部長としての能力・適性・優劣を判定する心理検査ではありません。人事評価、選考、査定、序列化のためには使用しないでください。</div>
 
   <div class="save">
@@ -464,7 +462,8 @@ function paintSheet(x,W){
   const bx=250,bw=W-48-bx;
   ['F1','F2','F3'].forEach(f=>{
     x.fillStyle='#0f1b2d'; x.font='700 16px '+G; x.fillText(NAME[f],48,y);
-    x.fillStyle='#465264'; x.font='13px '+G; x.fillText(levelOf(f),48+x.measureText('').width+150,y);
+    const nw=x.measureText(NAME[f]).width;
+    x.fillStyle='#465264'; x.font='13px '+G; x.fillText(levelOf(f),48+nw+12,y);
     x.fillStyle='#dde3eb'; x.fillRect(bx,y-17,bw,22);
     x.fillStyle=GCOL[f]; x.fillRect(bx,y-17,bw*barPct(f)/100,22);
     x.fillStyle='#ffffff'; x.fillRect(bx+bw*medPct(f)/100-4,y-23,8,34);
@@ -484,7 +483,7 @@ function paintSheet(x,W){
   x.fillStyle='#465264'; x.font='12px '+G;
   x.fillText('山本啓一（北陸大学経済経営学部）／『学部長の教科書』（玉川大学出版部）連動企画／JSPS科研費（22K02698、25K06382）',48,y);
   y+=20;
-  x.fillText('心理検査ではありません。人事評価・業績評価・選考を目的としたものでもありません。',48,y);
+  x.fillText('心理検査ではありません。人事評価、選考、査定、序列化のためには使用しないでください。',48,y);
   return y+34;
 }
 function saveMindsetImage(){
